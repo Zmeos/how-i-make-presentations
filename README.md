@@ -7,25 +7,47 @@ text files: one HTML file per slide, a little CSS, a build script, and a
 write every part of it. Because a script screenshots every slide, Claude can
 check its own layout.
 
-This repo has two things:
+## View the presentation
 
-| | What | View |
-|---|---|---|
-| [`presentation/`](presentation/) | The talk *How I Make Presentations*: demos from earlier decks, how the setup works, and every prompt used to make it ([`making-of/prompts.md`](presentation/making-of/prompts.md)). | [Open the slides](https://zmeos.github.io/how-i-make-presentations/) |
-| [`template/`](template/) | A starter to make your own: the build and screenshot tools, a plain theme, five example slides, and a general `CLAUDE.md`. | [Open the template deck](https://zmeos.github.io/how-i-make-presentations/template/presentation.html) |
+**▶ [zmeos.github.io/how-i-make-presentations](https://zmeos.github.io/how-i-make-presentations/)**
 
-In the slides: arrow keys to move, `S` for speaker view, `Esc` for an overview.
+It runs in the browser: arrow keys to move, `S` for the speaker view, `Esc`
+for an overview of all slides. The last slide shows every prompt used to
+make it; they're readable in [`presentation/making-of/prompts.md`](presentation/making-of/prompts.md).
 
-## Make your own
+## Get started with your own
 
-1. Install [Claude Code](https://claude.com/claude-code), Node.js 18+ and
-   Google Chrome.
-2. Copy `template/` to a new folder named after your talk.
-3. Open Claude Code in that folder and describe the talk: topic, audience,
-   length, parts. Then iterate in plain language.
+You need [Claude Code](https://claude.com/claude-code), Node.js 18+ and
+Google Chrome (for the screenshots). There's no `npm install`.
 
+```sh
+git clone https://github.com/Zmeos/how-i-make-presentations.git
+cp -r how-i-make-presentations/template my-talk
+cd my-talk
+npm run build && open presentation.html   # the five example slides
+claude
+```
+
+Then describe your talk to Claude, for example:
+
+> Make a 15-minute talk on X for an audience of Y, in three parts: ... .
+> Short text on every slide. Fill in the header of CLAUDE.md.
+
+From there, iterate in plain language ("slide 4 has too much text", "make the
+theme dark with an orange accent"). Claude edits the slide files, rebuilds,
+screenshots every slide and looks at the screenshots before it reports back.
+When you decide something worth keeping, ask Claude to add it to `CLAUDE.md`.
+
+The template is also [viewable online](https://zmeos.github.io/how-i-make-presentations/template/presentation.html).
 [`template/README.md`](template/README.md) has the details, and
-[`template/CLAUDE.md`](template/CLAUDE.md) has the rules Claude works by.
+[`template/CLAUDE.md`](template/CLAUDE.md) holds the rules Claude works by.
+
+## What's in this repo
+
+- [`presentation/`](presentation/): the talk *How I Make Presentations*:
+  demos from earlier decks, how the setup works, and how this deck was made.
+- [`template/`](template/): a starter for your own deck: the build and
+  screenshot tools, a plain theme, five example slides, and a general `CLAUDE.md`.
 
 ## The rules, in short
 
