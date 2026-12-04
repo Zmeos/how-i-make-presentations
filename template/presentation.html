@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  GENERATED FILE — do not edit presentation.html directly.
+  Edit template.html or slides/*.html, then run `npm run build`.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk title — Your Name</title>
+
+  <!-- Everything below is vendored under vendor/ — the deck works offline. -->
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 01-title.html -->
+<section id="title" class="title-slide">
+  <div class="center">
+    <h1>Talk Title</h1>
+    <p class="subtitle">A one-line subtitle</p>
+    <p class="byline"><strong>Your Name</strong></p>
+    <p class="affiliation">Role, Institution</p>
+  </div>
+  <aside class="notes">
+    Speaker notes go here. Press S during the talk to see them, with a timer.
+  </aside>
+</section>
+
+      <!-- 02-part1.html -->
+<section id="part1" class="divider">
+  <div class="center">
+    <p class="divider__num">Part 1</p>
+    <h2>A part divider</h2>
+    <p class="divider__sub">One line on what this part is about</p>
+  </div>
+</section>
+
+      <!-- 03-points.html -->
+<section id="points">
+  <p class="kicker"><b>Part 1</b> A part divider</p>
+  <h2>A content slide</h2>
+  <ol class="big-list">
+    <li>Few words per point</li>
+    <li class="fragment">This one appears on click</li>
+    <li class="fragment">So does this one</li>
+  </ol>
+  <p class="footnote">Sources and small print go in a footnote.</p>
+</section>
+
+      <!-- 04-two-columns.html -->
+<section id="two-columns">
+  <p class="kicker"><b>Part 1</b> A part divider</p>
+  <h2>Two columns</h2>
+  <div class="cols">
+    <div class="stack stack--loose">
+      <p class="lede">Text on one side.</p>
+      <div class="callout">
+        <p><strong>A callout</strong> for the one thing to remember.</p>
+      </div>
+    </div>
+    <pre class="code">&lt;section&gt;
+  &lt;h2&gt;Hello&lt;/h2&gt;
+  &lt;p class="fragment"&gt;appears on click&lt;/p&gt;
+&lt;/section&gt;</pre>
+  </div>
+</section>
+
+      <!-- 05-end.html -->
+<section id="end" class="divider">
+  <div class="center">
+    <h2>Thank you</h2>
+    <p class="divider__sub">Questions?</p>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: 'c/t',
+      hash: true,
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      center: false,
+      plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : []
+    });
+
+  </script>
+</body>
+</html>

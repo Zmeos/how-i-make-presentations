@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Theme: "quiet page" (the starter default; restyle freely)
+   Warm off-white ground, near-black ink, one muted ink-blue accent.
+   Headings Source Serif 4, body Inter, code JetBrains Mono.
+   Change the look by changing the variables in :root first.
+   Font sizes in pt (fixed 1280x720 stage).
+   ========================================================================== */
+
+:root {
+  --paper: #f6f4ef;      /* page */
+  --paper-2: #ece9e1;    /* panel, code */
+  --rule: #d9d5cb;       /* hairlines */
+  --ink: #1f1f1d;
+  --ink-2: #4a4945;
+  --muted: #8a877f;
+  --accent: #2f5b86;     /* the one accent: ink blue */
+  --accent-soft: rgba(47, 91, 134, 0.10);
+
+  --head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Inter", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --text-size: 20pt;
+  --h1-size: 58pt;
+  --h2-size: 32pt;
+  --h3-size: 20pt;
+
+  --pad-x: 72px;
+}
+
+html, body, .reveal-viewport { background: var(--paper); }
+
+.reveal {
+  font-family: var(--body);
+  font-size: 32px;
+  color: var(--ink);
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  box-sizing: border-box;
+  height: 720px;
+  padding: 56px var(--pad-x) 48px;
+}
+
+/* --- Typography -------------------------------------------------------- */
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--head);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 600;
+}
+.reveal h1 { font-size: var(--h1-size); }
+.reveal h2 { font-size: var(--h2-size); margin-bottom: 28px; }
+.reveal h3 { font-size: var(--h3-size); margin-bottom: 8px; }
+
+.reveal p, .reveal li {
+  font-size: var(--text-size);
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 0;
+}
+.reveal ul, .reveal ol { margin: 0; padding-left: 1.1em; }
+.reveal li + li { margin-top: 0.5em; }
+.reveal li::marker { color: var(--accent); }
+
+.reveal strong { font-weight: 600; }
+.reveal em { font-style: italic; }
+.reveal a { color: var(--accent); text-decoration: none; }
+
+.reveal code, .reveal .mono {
+  font-family: var(--mono);
+  font-size: 0.84em;
+}
+.reveal code {
+  background: var(--paper-2);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
+/* --- Reveal chrome ----------------------------------------------------- */
+
+.reveal .progress { color: var(--accent); height: 3px; }
+.reveal .controls { color: var(--muted); }
+.reveal .slide-number {
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 11pt;
+  color: var(--muted);
+  right: 84px;   /* clear of the arrow controls */
+  bottom: 14px;
+}
+
+/* Grid children must be allowed to shrink, or long words blow out columns. */
+.cols > * { min-width: 0; }

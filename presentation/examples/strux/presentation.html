@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  GENERATED FILE — do not edit presentation.html directly.
+  Edit template.html or slides/*.html, then run `npm run build`.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholastic structure (excerpt)</title>
+
+  <!-- Everything below is vendored under vendor/ — the deck works offline. -->
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    html, body { background: #F2E0B6 !important; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Public copy: only the two slides shown in "How I Make Presentations"
+           (#/0 Transcription Quality, #/scene the disputation scene). -->
+
+      <section id="htr-reality">
+        <h2>Transcription Quality</h2>
+        <div class="content">
+          <p class="text-sm">The best HTR available to us, on the harder hand. <span class="text-muted">Hieronymus of Prague, X E 24, f. 254r.</span></p>
+
+          <div class="stack stack--tight">
+            <div class="xscript xscript--truth">
+              <div class="xscript__head">
+                <p class="xscript__label">Ground truth</p>
+              </div>
+              <p class="xscript__text">quod iuxta sincere atque inmutabilis proprietatis exemplum mundi sit instituta molicio <span class="hit">correlarium</span></p>
+            </div>
+            <div class="xscript xscript--htr">
+              <div class="xscript__head">
+                <p class="xscript__label">Kraken</p>
+                <p class="xscript__scores">CER 49.9%</p>
+              </div>
+              <p class="xscript__text">neym suree g in iurrabuels p etis exiadiisit inscitrta mollico eoqs <span class="hit">corum</span></p>
+            </div>
+          </div>
+
+          <div class="illuminated-box">
+            <p>Trying <strong>Kraken</strong> — DL HTR for historical text — on the corpus.</p>
+            <p>The transcription is <strong>too bad to use directly.</strong></p>
+          </div>
+
+          <div class="callout fragment">
+            <p>So we gave up...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene" class="scene-full"
+               data-background-iframe="animation.html" data-preload
+               aria-label="A painted scholastic disputation: candlelit tables, a master arguing on his feet, and the presiding master in his cathedra">
+
+        <div class="scene-terms">
+          <p class="scene-term__era fragment" data-fragment-index="0">14th Century</p>
+          <p class="scene-term fragment" data-fragment-index="1">Master</p>
+          <p class="scene-term__new fragment" data-fragment-index="4"><span class="scene-term__arrow">→</span>Professor</p>
+
+          <p class="scene-term fragment" data-fragment-index="2">Disputatio</p>
+          <p class="scene-term__new fragment" data-fragment-index="4"><span class="scene-term__arrow">→</span>Conference</p>
+
+          <p class="scene-term fragment" data-fragment-index="3">Quaestio</p>
+          <p class="scene-term__new fragment" data-fragment-index="4"><span class="scene-term__arrow">→</span>Paper</p>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: true,
+      hash: true,
+      transition: 'fade',
+      center: false
+    });
+  </script>
+</body>
+</html>

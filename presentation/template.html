@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  GENERATED FILE — do not edit presentation.html directly.
+  Edit template.html or slides/*.html, then run `npm run build`.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I Make Presentations — Joakim Skarding</title>
+
+  <!-- Everything below is vendored under vendor/ — the deck works offline. -->
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<!-- SLIDES -->
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: 'c/t',
+      hash: true,
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      center: false,
+      plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : []
+    });
+
+    // On embed slides, hide this deck's controls (the embedded deck has its own).
+    function markEmbed(e) {
+      document.documentElement.classList.toggle('on-embed',
+        !!(e.currentSlide && e.currentSlide.classList.contains('embed')));
+    }
+    Reveal.on('ready', markEmbed);
+    Reveal.on('slidechanged', markEmbed);
+
+    /*
+     * Embedded example slides (section.embed) show another deck in an iframe.
+     * Arrow keys normally go to this deck; here they are first offered to the
+     * embedded deck, so its fragments (e.g. the strux scene's term reveal)
+     * play out before we move on. Uses reveal's postMessage API.
+     */
+    (function () {
+      const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n'];
+      const PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'p'];
+      let pending = null;
+
+      function embedFrame() {
+        const slide = Reveal.getCurrentSlide();
+        if (!slide || !slide.classList.contains('embed')) return null;
+        const bg = Reveal.getSlideBackground(slide);
+        const frame = bg && bg.querySelector('iframe');
+        return frame && frame.contentWindow ? frame.contentWindow : null;
+      }
+
+      function send(win, method) {
+        win.postMessage(JSON.stringify({ method: method, args: [] }), '*');
+      }
+
+      window.addEventListener('message', function (e) {
+        if (!pending || typeof e.data !== 'string') return;
+        let msg;
+        try { msg = JSON.parse(e.data); } catch (_) { return; }
+        if (msg.namespace !== 'reveal' || msg.eventName !== 'callback' ||
+            msg.method !== 'availableFragments') return;
+        const { win, dir } = pending;
+        pending = null;
+        if (msg.result && msg.result[dir]) send(win, dir === 'next' ? 'nextFragment' : 'prevFragment');
+        else dir === 'next' ? Reveal.next() : Reveal.prev();
+      });
+
+      window.addEventListener('keydown', function (e) {
+        const dir = NEXT.includes(e.key) ? 'next' : PREV.includes(e.key) ? 'prev' : null;
+        if (!dir || e.altKey || e.ctrlKey || e.metaKey) return;
+        const win = embedFrame();
+        if (!win) return;
+        e.preventDefault();
+        e.stopPropagation();
+        pending = { win: win, dir: dir };
+        send(win, 'availableFragments');
+        // If the embedded deck never answers, just move on.
+        setTimeout(function () {
+          if (pending && pending.win === win) {
+            pending = null;
+            dir === 'next' ? Reveal.next() : Reveal.prev();
+          }
+        }, 400);
+      }, true);
+    })();
+  </script>
+</body>
+</html>

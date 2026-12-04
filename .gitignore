@@ -1,0 +1,7 @@
+shots/
+dist/
+node_modules/
+*.pdf
+animations/media/
+__pycache__/
+.DS_Store

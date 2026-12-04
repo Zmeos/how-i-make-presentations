@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rule the World — Step 1 — Joakim Skarding</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/reveal/theme/black.css">
+  <link rel="stylesheet" href="vendor/reveal/plugin/monokai.css">
+  <style>
+    /* ── Synthwave palette ── */
+    :root {
+      --bg:      #0d0a1e;
+      --surface: #1a1033;
+      --overlay: #2d1b5e;
+      --text:    #f0e6ff;
+      --subtext: #a89bc2;
+      --pink:    #ff7edb;
+      --cyan:    #03edf9;
+      --orange:  #f97e72;
+      --yellow:  #fede5d;
+      --green:   #72f1b8;
+      --purple:  #c792ea;
+      --magenta: #ea26ab;
+      --blue:  var(--cyan);
+      --teal:  var(--green);
+      --mauve: var(--purple);
+      --peach: var(--orange);
+      --red:   var(--pink);
+    }
+
+    /* ── Scanline CRT overlay ── */
+    .reveal-viewport::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.07) 0px,
+        rgba(0,0,0,0.07) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Base ── */
+    .reveal-viewport { background: var(--bg); }
+    .reveal { font-family: 'JetBrains Mono', 'Fira Code', monospace; color: var(--text); }
+    .reveal .slides section { text-align: left; }
+
+    /* ── Headings ── */
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Orbitron', 'JetBrains Mono', monospace;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+    .reveal h1 {
+      color: var(--pink);
+      text-shadow:
+        0 0 6px var(--pink),
+        0 0 18px var(--magenta);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+    .reveal h2 {
+      color: var(--cyan);
+      text-shadow: 0 0 5px var(--cyan), 0 0 14px var(--cyan);
+    }
+    .reveal h3 { color: var(--green); text-shadow: 0 0 6px var(--green); }
+
+    @keyframes glow-pulse {
+      0%, 100% { text-shadow: 0 0 6px var(--pink), 0 0 18px var(--magenta); }
+      50%       { text-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink), 0 0 50px var(--magenta); }
+    }
+    @keyframes glow-pulse-cyan {
+      0%, 100% { text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan); }
+      50%       { text-shadow: 0 0 10px var(--cyan), 0 0 30px var(--cyan), 0 0 60px var(--cyan); }
+    }
+    .title-slide h1 { color: var(--cyan); animation: glow-pulse-cyan 3s ease-in-out infinite; }
+
+    /* ── Title slide ── */
+    .reveal .slides section.title-slide { text-align: center !important; position: relative; overflow: visible; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 3%; height: 100%; min-height: 100%; top: 0 !important; }
+    .title-slide h1 { font-size: 1.6em; margin-bottom: 0.1em; position: relative; z-index: 3; white-space: nowrap; }
+    .title-slide .subtitle { color: var(--subtext); font-size: 0.75em; margin-bottom: 0.4em; position: relative; z-index: 3; }
+    .title-slide .author { color: var(--purple); font-size: 0.7em; text-shadow: 0 0 10px var(--purple); position: relative; z-index: 3; }
+
+    /* ── Synthwave scene — fills the slide section ── */
+    .sw-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, transparent 49%, var(--bg) 50%),
+        radial-gradient(ellipse 140% 70% at 50% 50%,
+          var(--yellow)  0%,
+          var(--orange)  10%,
+          var(--pink)    22%,
+          var(--magenta) 38%,
+          #3a1352        55%,
+          #1a0d3a        72%,
+          var(--bg)      92%
+        );
+    }
+    .sw-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to bottom,
+        rgba(13,10,30,0.98) 0%,
+        rgba(13,10,30,0.96) 18%,
+        rgba(13,10,30,0.70) 28%,
+        rgba(13,10,30,0.10) 42%,
+        rgba(234,38,171,0.15) 62%,
+        rgba(3,237,249,0.07) 100%
+      );
+    }
+    .sw-sun {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 170px;
+      border-radius: 170px 170px 0 0;
+      background: linear-gradient(to bottom,
+        var(--yellow) 0%,
+        var(--orange) 35%,
+        var(--pink)   70%,
+        var(--magenta) 100%
+      );
+      box-shadow: 0 0 40px var(--orange), 0 0 80px var(--pink), 0 0 120px var(--magenta);
+      overflow: hidden;
+      z-index: 2;
+    }
+    .sw-sun::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 12px,
+        var(--bg) 12px,
+        var(--bg) 17px
+      );
+    }
+    .sw-grid {
+      position: absolute;
+      bottom: 0; left: -30%; right: -30%;
+      height: 50%;
+      overflow: hidden;
+      perspective: 400px;
+      perspective-origin: center top;
+    }
+    .sw-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right,  rgba(3,237,249,0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3,237,249,0.6) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: rotateX(68deg);
+      transform-origin: center top;
+      animation: grid-scroll 3.5s linear infinite;
+      filter: drop-shadow(0 0 6px var(--cyan));
+    }
+    @keyframes grid-scroll {
+      from { background-position-y: 0; }
+      to   { background-position-y: 60px; }
+    }
+
+    /* ── kbd ── */
+    .reveal kbd, kbd {
+      background: var(--overlay);
+      color: var(--cyan);
+      border-radius: 4px;
+      padding: 0.05em 0.4em;
+      font-size: 0.85em;
+      font-family: inherit;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 6px var(--cyan), inset 0 0 4px rgba(3,237,249,0.1);
+    }
+
+    /* ── Utility colors ── */
+    .blue   { color: var(--cyan); }
+    .green  { color: var(--green); }
+    .mauve  { color: var(--purple); }
+    .teal   { color: var(--green); }
+    .yellow { color: var(--yellow); }
+    .peach  { color: var(--orange); }
+    .sub    { color: var(--subtext); }
+
+    /* ── Layout ── */
+    .cols { display: grid; gap: 2rem; }
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    /* ── Plugin cards ── */
+    .plugin-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,126,219,0.5);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      box-shadow: 0 0 12px rgba(255,126,219,0.15), inset 0 0 8px rgba(255,126,219,0.04);
+    }
+    .plugin-card .name { color: var(--cyan); font-size: 0.75em; margin-bottom: 0.2em; text-shadow: 0 0 8px var(--cyan); }
+    .plugin-card .desc { color: var(--text); font-size: 0.7em; line-height: 1.4; }
+
+    /* ── Tables ── */
+    .reveal table { font-size: 0.78em; width: 100%; }
+    .reveal table th { color: var(--pink); font-weight: normal; border-bottom: 1px solid var(--overlay); text-shadow: 0 0 6px var(--pink); }
+    .reveal table td { padding: 0.35em 0.5em; border-bottom: 1px solid var(--overlay); }
+    .reveal table td:last-child { color: var(--cyan); text-align: right; text-shadow: 0 0 6px var(--cyan); }
+
+    /* ── Concept ── */
+    .concept { text-align: center; font-size: 1.1em; color: var(--subtext); margin-top: 1.5em; }
+
+    /* ── Steps ── */
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.28rem 0;
+      border-bottom: 1px solid var(--overlay);
+      font-size: 0.78em;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps .num { color: var(--pink); font-size: 1em; min-width: 1.4em; font-weight: bold; text-shadow: 0 0 8px var(--pink); }
+
+    /* ── Code blocks ── */
+    .reveal pre {
+      width: 100%;
+      box-shadow: 0 0 22px rgba(3,237,249,0.15);
+      border: 1px solid rgba(3,237,249,0.5);
+      border-radius: 8px;
+    }
+    .reveal pre code { font-size: 0.78em; padding: 1rem; }
+
+    /* ── Pill ── */
+    .pill { display: inline-block; background: var(--overlay); border-radius: 999px; padding: 0.15em 0.7em; font-size: 0.75em; margin-right: 0.3em; }
+
+    /* ── URL block ── */
+    .reveal a { color: var(--cyan); }
+    .url-block {
+      background: var(--surface);
+      border: 1px solid var(--pink);
+      border-radius: 8px;
+      padding: 0.5rem 1.2rem;
+      color: var(--pink);
+      font-size: 0.85em;
+      text-align: center;
+      margin-top: 0.6rem;
+      box-shadow: 0 0 18px rgba(255,126,219,0.3), inset 0 0 10px rgba(255,126,219,0.06);
+      text-shadow: 0 0 8px var(--pink);
+    }
+
+    /* ── Part divider ── */
+    .part-divider { text-align: center !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+    .part-num { font-family: 'Orbitron', monospace; font-size: 0.55em; color: var(--pink); text-transform: uppercase; letter-spacing: 0.35em; margin-bottom: 0.4em; text-shadow: 0 0 12px var(--pink); }
+    .part-divider h2 { font-size: 1.6em; }
+
+    /* ── Dramatic stage 5 intro ── */
+    .stage5-intro { text-align: center !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; height: 100%; overflow: hidden; position: relative; }
+    .stage5-intro .big-num {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 4.5em;
+      line-height: 0.9;
+      color: var(--pink);
+      letter-spacing: 0.05em;
+      text-shadow:
+        0 0 20px var(--pink),
+        0 0 50px var(--pink),
+        0 0 100px var(--magenta),
+        0 0 160px var(--magenta);
+      animation: stage5-pulse 1.6s ease-in-out infinite alternate;
+    }
+    .stage5-intro .tag {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8em;
+      color: var(--cyan);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      margin-top: 0.4em;
+      text-shadow: 0 0 12px var(--cyan), 0 0 28px var(--cyan);
+    }
+    .stage5-intro .sub-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55em;
+      color: var(--yellow);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-top: 2.2em;
+      text-shadow: 0 0 10px var(--yellow);
+      animation: flicker 2.4s linear infinite;
+    }
+    .stage5-intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(234,38,171,0.35) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stage5-intro > * { position: relative; z-index: 1; }
+    @keyframes stage5-pulse {
+      0%   { text-shadow: 0 0 20px var(--pink), 0 0 50px var(--pink), 0 0 100px var(--magenta), 0 0 160px var(--magenta); transform: scale(1); }
+      100% { text-shadow: 0 0 30px var(--pink), 0 0 80px var(--pink), 0 0 150px var(--magenta), 0 0 220px var(--magenta); transform: scale(1.02); }
+    }
+    @keyframes flicker {
+      0%, 18%, 22%, 60%, 100% { opacity: 1; }
+      20%, 21% { opacity: 0.3; }
+      62% { opacity: 0.5; }
+    }
+
+    /* ── Animation slides (cyberpunk) ── */
+    .anim-slide { padding: 0 !important; height: 100%; overflow: hidden; position: relative; background: var(--bg); }
+    .anim-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.15) 0px,
+        rgba(0,0,0,0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* 1. Neon Highway */
+    .hw-scene {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, transparent 49%, var(--bg) 50%),
+        radial-gradient(ellipse 140% 70% at 50% 50%,
+          var(--yellow) 0%, var(--orange) 10%, var(--pink) 22%,
+          var(--magenta) 38%, #3a1352 55%, #1a0d3a 72%, var(--bg) 92%
+        );
+      overflow: hidden;
+    }
+    .hw-sun {
+      position: absolute; bottom: 50%; left: 50%; transform: translateX(-50%);
+      width: 320px; height: 160px; border-radius: 160px 160px 0 0;
+      background: linear-gradient(to bottom, var(--yellow), var(--orange) 45%, var(--pink) 80%, var(--magenta));
+      box-shadow: 0 0 40px var(--orange), 0 0 80px var(--pink), 0 0 130px var(--magenta);
+      z-index: 2;
+      overflow: hidden;
+    }
+    .hw-sun::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 11px, var(--bg) 11px, var(--bg) 15px);
+    }
+    .hw-ground {
+      position: absolute; bottom: 0; left: -30%; right: -30%; height: 50%;
+      overflow: hidden;
+      perspective: 400px;
+      perspective-origin: center top;
+      z-index: 1;
+    }
+    .hw-ground::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(3,237,249,0.65) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3,237,249,0.65) 1px, transparent 1px);
+      background-size: 70px 70px;
+      transform: rotateX(68deg);
+      transform-origin: center top;
+      animation: hw-scroll 0.9s linear infinite;
+      filter: drop-shadow(0 0 8px var(--cyan));
+    }
+    @keyframes hw-scroll {
+      from { background-position-y: 0; }
+      to   { background-position-y: 70px; }
+    }
+    /* Trapezoidal perspective road */
+    .hw-road {
+      position: absolute; bottom: 0; left: 50%;
+      width: 90%; height: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+      background:
+        linear-gradient(to bottom,
+          rgba(10,6,20,0.95) 0%,
+          rgba(10,6,20,0.9) 60%,
+          rgba(10,6,20,0.85) 100%);
+    }
+    /* Road edges — pink neon stripes */
+    .hw-road-edges {
+      position: absolute; bottom: 0; left: 50%;
+      width: 90%; height: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .hw-road-edges::before,
+    .hw-road-edges::after {
+      content: "";
+      position: absolute;
+      bottom: 0; top: 0;
+      width: 4px;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink), 0 0 20px var(--pink), 0 0 40px var(--magenta);
+    }
+    .hw-road-edges::before { left: calc(50% - 2px); transform: skewX(-44deg); transform-origin: bottom left; }
+    .hw-road-edges::after  { left: calc(50% - 2px); transform: skewX(44deg);  transform-origin: bottom right; }
+    /* Center dashed line — scrolls with perspective illusion */
+    .hw-road-center {
+      position: absolute; bottom: 0; left: 50%;
+      width: 30%; height: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+      overflow: hidden;
+    }
+    .hw-road-center::before {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 40%,
+        var(--yellow) 40% 50%,
+        transparent 50% 100%
+      );
+      background-size: 100% 80px;
+      animation: hw-road-scroll 0.5s linear infinite;
+      filter: drop-shadow(0 0 8px var(--yellow));
+    }
+    @keyframes hw-road-scroll {
+      from { background-position-y: 0; }
+      to   { background-position-y: 80px; }
+    }
+    /* Horizon glow bar */
+    .hw-horizon {
+      position: absolute; bottom: 50%; left: 0; right: 0;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan), 0 0 30px var(--cyan), 0 0 60px var(--pink);
+      z-index: 6;
+    }
+
+    /* Jack In — synthwave matrix rain */
+    .ji-scene {
+      position: absolute; inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    /* Bass-drop pulse — brief blur + vibration, applied per column staggered */
+    @keyframes ji-bass {
+      0%   { filter: blur(0);     }
+      0.5% { filter: blur(1.3px); }
+      1%   { filter: blur(1px);   }
+      1.5% { filter: blur(0.7px); }
+      2%   { filter: blur(0.3px); }
+      2.5% { filter: blur(0);     }
+      100% { filter: blur(0);     }
+    }
+    @keyframes ji-bass-shake {
+      0%, 2.5%, 100% { translate: 0 0; }
+      0.5% { translate: -1px 1px; }
+      1%   { translate: 1px -1px; }
+      1.5% { translate: -1px 0; }
+      2%   { translate: 1px 0; }
+    }
+    /* Synthwave sun silhouette behind the rain — dim */
+    .ji-sun {
+      position: absolute; bottom: 28%; left: 50%; transform: translateX(-50%);
+      width: 320px; height: 160px; border-radius: 160px 160px 0 0;
+      background: linear-gradient(to bottom,
+        rgba(254,222,93,0.22) 0%,
+        rgba(249,126,114,0.22) 40%,
+        rgba(255,126,219,0.22) 75%,
+        rgba(234,38,171,0.22) 100%);
+      box-shadow: 0 0 60px rgba(234,38,171,0.25), 0 0 140px rgba(234,38,171,0.18);
+      z-index: 1;
+      filter: blur(6px);
+      animation: ji-sun-pulse 6s ease-in-out infinite alternate;
+    }
+    .ji-sun::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 14px, rgba(13,10,30,0.55) 14px, rgba(13,10,30,0.55) 20px);
+    }
+    @keyframes ji-sun-pulse {
+      0%   { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      100% { opacity: 0.85; transform: translateX(-50%) scale(1.04); }
+    }
+    /* Horizon bar glow — dim */
+    .ji-horizon {
+      position: absolute; bottom: 28%; left: 0; right: 0;
+      height: 1px;
+      background: rgba(3,237,249,0.5);
+      box-shadow: 0 0 8px rgba(3,237,249,0.4), 0 0 30px rgba(255,126,219,0.25);
+      z-index: 2;
+      opacity: 0.5;
+    }
+    .ji-col {
+      position: absolute; top: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24pt;
+      line-height: 1.1;
+      white-space: pre;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.25em;
+      animation:
+        ji-fall var(--fall-dur, 10s) linear infinite var(--fall-delay, 0s) backwards,
+        ji-bass 8s ease-out infinite var(--bass-delay, 0s),
+        ji-bass-shake 8s steps(1, end) infinite var(--bass-delay, 0s);
+      z-index: 3;
+    }
+    /* fade-tail: bright head at bottom, fades toward top */
+    .ji-col.fade-pink,
+    .ji-col.fade-cyan,
+    .ji-col.fade-yellow {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 30%, rgba(0,0,0,0.8) 70%, #fff 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 30%, rgba(0,0,0,0.8) 70%, #fff 100%);
+    }
+    .ji-col.fade-pink   { color: var(--pink);   text-shadow: 0 0 3px currentColor, 0 0 7px currentColor; }
+    .ji-col.fade-cyan   { color: var(--cyan);   text-shadow: 0 0 3px currentColor, 0 0 7px currentColor; }
+    .ji-col.fade-yellow { color: var(--yellow); text-shadow: 0 0 3px currentColor, 0 0 7px currentColor; }
+    /* Bright white leader — absolute-positioned marker at end of each column */
+    .ji-col .ji-head {
+      color: #fff;
+      text-shadow: 0 0 3px #fff, 0 0 6px currentColor;
+      font-weight: 600;
+    }
+    @keyframes ji-fall {
+      0%   { transform: translateY(-110%); }
+      100% { transform: translateY(110%); }
+    }
+    /* Horizontal CRT scan line */
+    .ji-scanline {
+      position: absolute; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(3,237,249,0.04) 45%,
+        rgba(3,237,249,0.09) 50%,
+        rgba(3,237,249,0.04) 55%,
+        transparent 100%);
+      animation: ji-scan 9s linear infinite;
+      z-index: 5;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    @keyframes ji-scan {
+      0%   { top: -10%; }
+      100% { top: 110%; }
+    }
+    /* Gradient top/bottom glow */
+    .ji-tint {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(3,237,249,0.05) 0%, transparent 30%, transparent 70%, rgba(234,38,171,0.12) 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+    /* Vignette */
+    .ji-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(0,0,0,0.85) 100%);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.55em;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.6em;
+      text-shadow: 0 0 8px var(--pink);
+    }
+
+    /* ── Not / Is boxes ── */
+    .not-box {
+      background: var(--surface);
+      border: 1px solid rgba(249,126,114,0.6);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      box-shadow: 0 0 14px rgba(249,126,114,0.15), inset 0 0 8px rgba(249,126,114,0.04);
+    }
+    .not-box .label { color: var(--orange); font-size: 0.7em; text-shadow: 0 0 8px var(--orange); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5em; }
+    .not-box ul { margin: 0; padding-left: 1.1em; font-size: 0.78em; line-height: 1.5; }
+    .is-box {
+      background: var(--surface);
+      border: 1px solid rgba(114,241,184,0.6);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      box-shadow: 0 0 14px rgba(114,241,184,0.15), inset 0 0 8px rgba(114,241,184,0.04);
+    }
+    .is-box .label { color: var(--green); font-size: 0.7em; text-shadow: 0 0 8px var(--green); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5em; }
+    .is-box p { margin: 0; font-size: 0.88em; line-height:1.5; }
+
+    /* ── Stage legend chips ── */
+    .stage-legend { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap; justify-content: center; }
+    .stage-chip {
+      display: inline-flex; align-items: center; gap: 0.4em;
+      background: var(--overlay); border: 1px solid var(--cyan); color: var(--cyan);
+      border-radius: 4px; padding: 0.22em 0.7em;
+      font-family: 'Orbitron', monospace; font-size: 0.6em; letter-spacing: 0.12em; text-transform: uppercase;
+      text-shadow: 0 0 6px var(--cyan); box-shadow: 0 0 8px rgba(3,237,249,0.2);
+    }
+    .stage-chip.warn { border-color: var(--yellow); color: var(--yellow); text-shadow: 0 0 6px var(--yellow); box-shadow: 0 0 8px rgba(254,222,93,0.25); }
+    .stage-chip.hot  { border-color: var(--pink);  color: var(--pink);  text-shadow: 0 0 6px var(--pink);  box-shadow: 0 0 8px rgba(255,126,219,0.25); }
+    .stage-chip.ok   { border-color: var(--green); color: var(--green); text-shadow: 0 0 6px var(--green); box-shadow: 0 0 8px rgba(114,241,184,0.2); }
+    .stage-chip .k { opacity: 0.65; }
+
+    /* ── Permission modal overlay ── */
+    .perm-modal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: var(--overlay); border: 2px solid var(--yellow); border-radius: 8px;
+      padding: 0.7em 1.1em; text-align: center; z-index: 5;
+      box-shadow: 0 0 22px var(--yellow), inset 0 0 10px rgba(254,222,93,0.08);
+      font-size: 0.65em; min-width: 55%;
+    }
+    .perm-modal .title { color: var(--yellow); text-shadow: 0 0 8px var(--yellow); font-family: 'Orbitron', monospace; letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 0.25em; }
+    .perm-modal .desc { color: var(--text); margin: 0.25em 0 0.5em; }
+    .perm-modal .btns { display: flex; justify-content: center; gap: 0.5em; }
+    .perm-modal .btn { background: var(--surface); border: 1px solid var(--cyan); color: var(--cyan); padding: 0.18em 0.9em; border-radius: 3px; text-shadow: 0 0 6px var(--cyan); font-family: 'Orbitron', monospace; letter-spacing: 0.15em; font-size: 0.9em; }
+    .perm-modal .btn.deny { border-color: var(--pink); color: var(--pink); text-shadow: 0 0 6px var(--pink); }
+
+    /* Autocomplete popup (Stage 1) */
+    .autocomplete {
+      position: absolute; background: var(--overlay); border: 1px solid var(--cyan);
+      border-radius: 4px; padding: 0.25em 0.5em; font-size: 0.82em;
+      box-shadow: 0 0 10px rgba(3,237,249,0.35);
+      color: var(--subtext);
+    }
+    .autocomplete .pick { color: var(--cyan); text-shadow: 0 0 6px var(--cyan); }
+    .autocomplete .hint { color: var(--pink); font-size: 0.8em; margin-left: 0.5em; }
+
+    /* Strike-through overlay for "crossed out" elements */
+    .strike { position: relative; display: inline-block; opacity: 0.55; }
+    .strike::after { content: ""; position: absolute; left: -4%; top: 55%; width: 108%; height: 2px; background: var(--pink); box-shadow: 0 0 6px var(--pink); transform: rotate(-6deg); }
+
+    /* Mini diff (Stage 4) */
+    .mini-diff { font-family: inherit; font-size: 0.85em; line-height: 1.45; }
+    .mini-diff .add { color: var(--green); }
+    .mini-diff .rem { color: var(--orange); }
+    .mini-diff .ctx { color: var(--subtext); }
+
+    /* ── Stage slides ── */
+    .stage-slide { display: flex; flex-direction: column; height: 100%; }
+    .stage-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.6em; flex-wrap: nowrap; }
+    .stage-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65em;
+      color: var(--pink);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--pink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stage-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2em;
+      color: var(--cyan);
+      text-shadow: 0 0 8px var(--cyan), 0 0 18px var(--cyan);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .stage-visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem 0;
+      min-height: 300px;
+    }
+    .stage-caption {
+      font-size: 0.8em;
+      color: var(--subtext);
+      border-left: 3px solid var(--pink);
+      padding-left: 0.8em;
+      margin-top: 0.5em;
+      text-shadow: 0 0 4px rgba(255,126,219,0.3);
+    }
+
+    /* ── Stage visual: screen mock ── */
+    .screen {
+      background: var(--surface);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      box-shadow: 0 0 22px rgba(3,237,249,0.25), inset 0 0 12px rgba(3,237,249,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .screen .titlebar {
+      background: var(--overlay);
+      padding: 0.3em 0.6em;
+      font-size: 0.55em;
+      color: var(--subtext);
+      border-bottom: 1px solid rgba(3,237,249,0.3);
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+    }
+    .screen .titlebar .dot { width: 8px; height: 8px; border-radius: 50%; display:inline-block; }
+    .screen .body { padding: 0.6em 0.8em; font-size: 0.6em; color: var(--subtext); line-height: 1.5; }
+    .screen .body .cursor { color: var(--green); text-shadow: 0 0 6px var(--green); }
+    .screen .body .ai { color: var(--pink); text-shadow: 0 0 6px var(--pink); }
+    .screen .body .usr { color: var(--cyan); text-shadow: 0 0 6px var(--cyan); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.5rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 0.4rem; }
+
+    .mini-screen {
+      background: var(--surface);
+      border: 1px solid rgba(3,237,249,0.5);
+      border-radius: 5px;
+      padding: 0.35em 0.5em;
+      font-size: 0.55em;
+      color: var(--subtext);
+      box-shadow: 0 0 10px rgba(3,237,249,0.15);
+      line-height: 1.4;
+      min-height: 70px;
+    }
+    .mini-screen .label { color: var(--pink); font-size: 0.9em; text-shadow: 0 0 5px var(--pink); margin-bottom:0.2em; }
+    .mini-screen .ai { color: var(--pink); }
+    .mini-screen .ok { color: var(--green); }
+
+    .agent-badge {
+      display: inline-block;
+      background: var(--overlay);
+      color: var(--cyan);
+      font-size: 0.7em;
+      padding: 0.15em 0.5em;
+      border-radius: 4px;
+      margin: 0.1em;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 6px rgba(3,237,249,0.3);
+    }
+
+    .orchestrator {
+      background: var(--surface);
+      border: 2px solid var(--pink);
+      border-radius: 8px;
+      padding: 0.6em;
+      box-shadow: 0 0 20px var(--pink), inset 0 0 10px rgba(255,126,219,0.1);
+      text-align: center;
+      color: var(--pink);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75em;
+      text-shadow: 0 0 8px var(--pink);
+    }
+
+    /* Recommendation cards */
+    .rec-card {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      position: relative;
+    }
+    .rec-card.who { border: 1px solid var(--cyan); box-shadow: 0 0 18px rgba(3,237,249,0.25); }
+    .rec-card.who .who-label { color: var(--cyan); font-size: 0.72em; text-shadow: 0 0 8px var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5em; }
+    .rec-card.go { border: 1px solid var(--pink); box-shadow: 0 0 18px rgba(255,126,219,0.3); }
+    .rec-card.go .go-label { color: var(--pink); font-size: 0.72em; text-shadow: 0 0 8px var(--pink); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5em; }
+    .rec-arrow {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--yellow); font-size: 1.8em;
+      text-shadow: 0 0 10px var(--yellow);
+    }
+    .rec-who { font-size: 1em; color: var(--text); font-family: 'Orbitron', monospace; margin-bottom: 0.3em; }
+    .rec-target { font-size: 1.8em; color: var(--pink); font-family: 'Orbitron', monospace; text-shadow: 0 0 10px var(--pink); font-weight: bold; }
+    .rec-target small { display:block; font-size: 0.4em; color: var(--subtext); margin-top: 0.3em; text-shadow:none; letter-spacing:0.1em; }
+
+    /* Examples */
+    .example-card {
+      background: var(--surface);
+      border: 1px solid var(--overlay);
+      border-left: 4px solid var(--cyan);
+      border-radius: 6px;
+      padding: 0.55em 1em;
+      box-shadow: 0 0 14px rgba(3,237,249,0.1);
+      display: flex;
+      align-items: center;
+      gap: 1em;
+    }
+    .example-card .name { color: var(--pink); font-size: 0.9em; font-family: 'Orbitron', monospace; text-shadow: 0 0 8px var(--pink); min-width: 8em; }
+    .example-card .proj { color: var(--text); font-size: 0.8em; line-height: 1.4; }
+
+    /* Quote placeholders */
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(255,126,219,0.25), inset 0 0 12px rgba(255,126,219,0.04);
+    }
+    .quote-card .mark { color: var(--cyan); font-size: 3em; line-height: 0.3; text-shadow: 0 0 14px var(--cyan); font-family: 'Orbitron', monospace; }
+    .quote-card .who { color: var(--pink); font-family: 'Orbitron', monospace; font-size: 1.3em; text-shadow: 0 0 10px var(--pink); margin-top: 0.8em; letter-spacing: 0.15em; }
+
+    /* Music pill */
+    .music-pill {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: var(--overlay);
+      border: 1px solid var(--pink);
+      border-radius: 999px;
+      padding: 0.3em 0.9em;
+      font-size: 0.6em;
+      color: var(--pink);
+      text-shadow: 0 0 6px var(--pink);
+      box-shadow: 0 0 12px rgba(255,126,219,0.25);
+      z-index: 20;
+    }
+    .music-pill::before {
+      content: "♪";
+      margin-right: 0.4em;
+      animation: bounce 1.5s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 1 — Title (borrowed from tmux-talk)
+    ══════════════════════════════════════════ -->
+    <section class="title-slide">
+      <h1>Rule the World &mdash; Step 1</h1>
+      <div class="subtitle" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan);">How to get started with AI tooling &mdash; and why <em>right now</em></div>
+      <div class="author" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan);">Joakim Skarding</div>
+      <div class="sw-scene">
+        <div class="sw-sun"></div>
+        <div class="sw-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 2 — What this is / isn't
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Calibrate</div>
+      <h2>What this talk is &mdash; and isn't</h2>
+      <p style="margin-top:0.2rem; font-size:0.82em; color:var(--yellow); text-shadow:0 0 8px var(--yellow); font-style:italic;">
+        This is <span class="blue">Standa's talk 0.5</span> &mdash; the preliminary.
+      </p>
+      <div class="cols cols-2" style="gap:1rem; margin-top:0.6rem;">
+        <div class="not-box">
+          <div class="label">Not this talk</div>
+          <ul>
+            <li>Advanced AI examples</li>
+            <li>Peak-efficiency power-user showcase</li>
+            <li>The newest &amp; hottest in agents<br><span class="sub" style="font-size:0.85em;">(it changes too quickly)</span></li>
+          </ul>
+        </div>
+        <div class="is-box">
+          <div class="label">This talk</div>
+          <p>How to <span class="blue">get started with AI tooling</span> &mdash; and why you should start <span class="yellow">right now</span>.</p>
+          <p style="margin-top:0.8em; color:var(--subtext); font-size:0.8em;">
+            Already motivated? You're welcome to stop listening and just&nbsp;<em class="peach">do&nbsp;it</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PART DIVIDER — The 8 stages
+    ══════════════════════════════════════════ -->
+    <section class="part-divider">
+      <div class="part-num">Steve Yegge &mdash; Welcome to Gas Town</div>
+      <h2>The 5 stages of vibe coding</h2>
+      <p style="color:var(--subtext); font-size:0.75em; margin-top:0.6em;">
+        One slide per stage. Where are you?
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 1 — Zero or Near-Zero AI
+    ══════════════════════════════════════════ -->
+    <section class="stage-slide">
+      <div class="stage-header">
+        <span class="stage-num">Stage 01</span>
+        <h2 class="stage-title">Zero or Near-Zero AI</h2>
+      </div>
+      <div class="stage-visual">
+        <div class="screen" style="width: 72%; max-width: 680px; position: relative;">
+          <div class="titlebar">
+            <span class="dot" style="background:#f97e72;"></span>
+            <span class="dot" style="background:#fede5d;"></span>
+            <span class="dot" style="background:#72f1b8;"></span>
+            <span style="margin-left:0.6em;">editor.js &mdash; vim</span>
+          </div>
+          <div class="body" style="min-height: 220px;">
+            <div><span class="green">function</span> rule(world) {</div>
+            <div>&nbsp;&nbsp;<span class="green">return</span> world.dom<span class="cursor">▌</span></div>
+            <div class="autocomplete" style="top: 5.8em; left: 10em;">
+              <span class="pick">.dominate()</span><span class="hint">&nbsp;&nbsp;[tab]</span>
+            </div>
+            <div>}</div>
+            <div style="margin-top:0.8em;" class="sub">// every keystroke: you. AI tab-fires now and then.</div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-legend">
+        <span class="stage-chip"><span class="k">who types</span> &nbsp;YOU · 100%</span>
+        <span class="stage-chip ok"><span class="k">ai role</span> &nbsp;TAB COMPLETION</span>
+        <span class="stage-chip warn"><span class="k">workspace</span> &nbsp;PURE EDITOR</span>
+      </div>
+      <div class="stage-caption">
+        Minimal AI usage &mdash; tab completions, maybe a chatbot question here and there. Code still flows from fingers to editor.
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 2 — Coding Agent in IDE
+    ══════════════════════════════════════════ -->
+    <section class="stage-slide">
+      <div class="stage-header">
+        <span class="stage-num">Stage 02</span>
+        <h2 class="stage-title">Coding Agent in IDE</h2>
+      </div>
+      <div class="stage-visual">
+        <div class="screen" style="width: 88%; display:grid; grid-template-columns: 2fr 1fr; gap: 0; position: relative; min-height: 260px;">
+          <div class="body" style="border-right: 1px solid rgba(3,237,249,0.3);">
+            <div class="sub" style="font-size:0.9em;">main.py</div>
+            <div><span class="green">def</span> rule():</div>
+            <div>&nbsp;&nbsp;<span class="green">return</span> <span style="color:var(--yellow);">"ship it"</span></div>
+            <div style="margin-top:0.5em;" class="sub">// cursor idle — waiting</div>
+            <div><span class="cursor">▌</span></div>
+          </div>
+          <div class="body" style="background: rgba(45,27,94,0.4);">
+            <div class="ai" style="font-size:0.9em;">&gt; Agent</div>
+            <div style="margin-top:0.3em;" class="sub">I'll add a test for rule().</div>
+            <div style="margin-top:0.3em;" class="sub">Then run <code style="color:var(--green);">pytest</code>.</div>
+          </div>
+          <div class="perm-modal">
+            <div class="title">Tool call &mdash; approve?</div>
+            <div class="desc">write &nbsp;<code style="color:var(--green);">tests/test_rule.py</code></div>
+            <div class="btns"><span class="btn">Allow</span><span class="btn deny">Deny</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-legend">
+        <span class="stage-chip"><span class="k">who types</span> &nbsp;YOU + AGENT</span>
+        <span class="stage-chip warn"><span class="k">gate</span> &nbsp;EVERY ACTION APPROVED</span>
+        <span class="stage-chip"><span class="k">workspace</span> &nbsp;IDE + SIDEBAR</span>
+      </div>
+      <div class="stage-caption">
+        A narrow coding agent in the IDE sidebar. Every tool call asks <span class="yellow">"are you sure?"</span> &mdash; trust is being built.
+        &nbsp;<a href="https://www.youtube.com/watch?v=LR04bU_yV5k&amp;t=95s" target="_blank" rel="noopener" style="display:inline-block; margin-left:0.4em; padding:0.15em 0.7em; border:1px solid var(--pink); border-radius:999px; color:var(--pink); text-shadow:0 0 8px var(--pink); box-shadow:0 0 10px rgba(255,126,219,0.3); font-size:0.88em; text-decoration:none; letter-spacing:0.05em;">&#9654;&nbsp;Watch demo</a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 3 — Agent in IDE, YOLO Mode
+    ══════════════════════════════════════════ -->
+    <section class="stage-slide">
+      <div class="stage-header">
+        <span class="stage-num">Stage 03</span>
+        <h2 class="stage-title">Agent in IDE &mdash; YOLO Mode</h2>
+      </div>
+      <div class="stage-visual">
+        <div class="screen" style="width: 88%; display:grid; grid-template-columns: 2fr 1fr; gap: 0; min-height: 260px;">
+          <div class="body" style="border-right: 1px solid rgba(3,237,249,0.3);">
+            <div class="sub" style="font-size:0.9em;">main.py &nbsp;<span style="color:var(--pink);">● modified</span></div>
+            <div><span class="green">def</span> rule():</div>
+            <div>&nbsp;&nbsp;<span class="green">return</span> <span style="color:var(--yellow);">"ship it faster"</span></div>
+            <div style="margin-top:0.5em;" class="sub">// diff arriving every few seconds</div>
+            <div style="margin-top:0.5em;" class="sub">+ test_main.py &nbsp;<span style="color:var(--green);">(new)</span></div>
+            <div class="sub">+ requirements.txt</div>
+          </div>
+          <div class="body" style="background: rgba(45,27,94,0.4);">
+            <div class="ai" style="font-size:0.9em;">&gt; Agent</div>
+            <div style="margin-top:0.3em;" class="ok">+ edited main.py</div>
+            <div class="ok">+ added test_main.py</div>
+            <div class="ok">+ ran pytest</div>
+            <div class="ok">+ committed</div>
+            <div style="margin-top:0.5em;">
+              <span class="strike" style="color:var(--subtext); font-size:0.8em;">approve every action</span>
+            </div>
+            <div style="margin-top:0.2em; color:var(--pink); font-size:0.8em; text-shadow:0 0 6px var(--pink);">permissions: OFF</div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-legend">
+        <span class="stage-chip"><span class="k">who types</span> &nbsp;AGENT · 95%</span>
+        <span class="stage-chip hot"><span class="k">gate</span> &nbsp;PERMISSIONS OFF</span>
+        <span class="stage-chip"><span class="k">you do</span> &nbsp;SKIM DIFFS</span>
+      </div>
+      <div class="stage-caption">
+        Trust gained. <span class="peach">Permissions off.</span> The agent acts without asking. Your eyes skim the diffs after the fact.
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 4 — In IDE, Wide Agent
+    ══════════════════════════════════════════ -->
+    <section class="stage-slide">
+      <div class="stage-header">
+        <span class="stage-num">Stage 04</span>
+        <h2 class="stage-title">In IDE &mdash; Wide Agent</h2>
+      </div>
+      <div class="stage-visual">
+        <div class="screen" style="width: 92%; display:grid; grid-template-columns: 1fr 5fr; gap: 0; min-height: 270px;">
+          <div class="body" style="border-right: 1px solid rgba(3,237,249,0.3); font-size:0.5em;">
+            <div class="sub">files</div>
+            <div>main.py</div>
+            <div>api.py</div>
+            <div>db.py</div>
+            <div>auth.py</div>
+            <div class="sub" style="margin-top:0.3em;">(shrinking&hellip;)</div>
+          </div>
+          <div class="body" style="background: rgba(45,27,94,0.3);">
+            <div class="ai" style="font-size:0.9em;">&gt; Agent &mdash; diff preview</div>
+            <div class="mini-diff" style="margin-top:0.4em;">
+              <div class="ctx">&nbsp;&nbsp;&nbsp;def authenticate(user):</div>
+              <div class="rem">- &nbsp;&nbsp;if user.token in legacy_store:</div>
+              <div class="rem">- &nbsp;&nbsp;&nbsp;&nbsp;return legacy_check(user)</div>
+              <div class="add">+ &nbsp;&nbsp;session = Session.from_token(user.token)</div>
+              <div class="add">+ &nbsp;&nbsp;if not session.valid():</div>
+              <div class="add">+ &nbsp;&nbsp;&nbsp;&nbsp;raise AuthError("expired")</div>
+              <div class="ctx">&nbsp;&nbsp;&nbsp;return session.user</div>
+            </div>
+            <div style="margin-top:0.5em; display:flex; gap:0.8em; flex-wrap:wrap;">
+              <span class="ok" style="font-size:0.8em;">+3 modules</span>
+              <span class="ok" style="font-size:0.8em;">+14 tests</span>
+              <span class="ok" style="font-size:0.8em;">schema migrated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-legend">
+        <span class="stage-chip"><span class="k">code view</span> &nbsp;~15%</span>
+        <span class="stage-chip hot"><span class="k">agent view</span> &nbsp;~85%</span>
+        <span class="stage-chip ok"><span class="k">you do</span> &nbsp;READ DIFFS</span>
+      </div>
+      <div class="stage-caption">
+        The agent expands to fill most of the screen. You stop reading code; you read <span class="blue">diffs</span>.
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 5 — DRAMATIC INTRO
+    ══════════════════════════════════════════ -->
+    <section class="stage5-intro">
+      <div class="tag">Final form</div>
+      <div class="big-num">STAGE&nbsp;05</div>
+      <div class="sub-tag">&gt;&gt;&nbsp;&nbsp;press enter to continue</div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         ANIM — Jack In (synthwave matrix rain)
+    ══════════════════════════════════════════ -->
+    <section class="anim-slide">
+      <div class="ji-scene">
+        <div class="ji-col fade-cyan"   style="left:  2%; --fall-dur: 22s;   --fall-delay: -3s;   --bass-delay: 0s;">01アカサタナ&gt;&lt;%$#&amp;10ハマヤラ01ワヰエ&gt;#10カキクケコ<span class="ji-head">0</span></div>
+        <div class="ji-col fade-pink"   style="left:  8%; --fall-dur: 27s;   --fall-delay: -18s;  --bass-delay: 0.5s;">10サタナ&lt;&gt;101アカサ#$%&amp;ワヰエオヤユヨ01マミムメモ<span class="ji-head">1</span></div>
+        <div class="ji-col fade-cyan"   style="left: 14%; --fall-dur: 18s;   --fall-delay: -7s;   --bass-delay: 1s;">10$#カキクケコ01&lt;&gt;サシスセソ10タチツテ01ナニヌネノ<span class="ji-head">ア</span></div>
+        <div class="ji-col fade-yellow" style="left: 20%; --fall-dur: 24s;   --fall-delay: -14s;  --bass-delay: 1.5s;">01ハヒフヘホ10#$%&amp;マミムメモ01ヤユヨ10&lt;&gt;ラリルレロ<span class="ji-head">0</span></div>
+        <div class="ji-col fade-pink"   style="left: 26%; --fall-dur: 21s;   --fall-delay: -9s;   --bass-delay: 2s;">10ワヰヱヲ01#$&lt;&gt;アイウエオ10カキクケコ01%&amp;サシスセソ<span class="ji-head">#</span></div>
+        <div class="ji-col fade-cyan"   style="left: 32%; --fall-dur: 25.5s; --fall-delay: -22s;  --bass-delay: 2.5s;">01タチツテト10#$%&amp;ナニヌネノ01&lt;&gt;ハヒフヘホ10マミムメモ<span class="ji-head">1</span></div>
+        <div class="ji-col fade-pink"   style="left: 38%; --fall-dur: 19.5s; --fall-delay: -4s;   --bass-delay: 3s;">10ヤユヨラリルレロ01ワヰヱヲ10%&amp;アイウエオ01&lt;&gt;カキクケコ<span class="ji-head">$</span></div>
+        <div class="ji-col fade-yellow" style="left: 44%; --fall-dur: 27.5s; --fall-delay: -16s;  --bass-delay: 3.5s;">01サシスセソ10#$%タチツテト01ナニヌネノ10&amp;ハヒフヘホ&lt;&gt;<span class="ji-head">0</span></div>
+        <div class="ji-col fade-cyan"   style="left: 50%; --fall-dur: 22.5s; --fall-delay: -11s;  --bass-delay: 4s;">10マミムメモ01#ヤユヨ10&lt;&gt;ラリルレロ01$%ワヰヱヲ10&amp;アイウエオ<span class="ji-head">1</span></div>
+        <div class="ji-col fade-pink"   style="left: 56%; --fall-dur: 20.5s; --fall-delay: -19s;  --bass-delay: 4.5s;">01カキクケコ10#$サシスセソ01&lt;&gt;%&amp;タチツテト10ナニヌネノ<span class="ji-head">ワ</span></div>
+        <div class="ji-col fade-cyan"   style="left: 62%; --fall-dur: 24.5s; --fall-delay: -6s;   --bass-delay: 5s;">10ハヒフヘホ01#マミムメモ10$%&amp;ヤユヨ01&lt;&gt;ラリルレロ10ワヰヱヲ<span class="ji-head">0</span></div>
+        <div class="ji-col fade-yellow" style="left: 68%; --fall-dur: 18.5s; --fall-delay: -13s;  --bass-delay: 5.5s;">01アイウエオ10&lt;&gt;カキクケコ01$#%サシスセソ10&amp;タチツテト<span class="ji-head">ナ</span></div>
+        <div class="ji-col fade-pink"   style="left: 74%; --fall-dur: 26s;   --fall-delay: -2s;   --bass-delay: 6s;">10ナニヌネノ01ハヒフヘホ10#$%&amp;マミムメモ01&lt;&gt;ヤユヨ10ラリルレロ<span class="ji-head">1</span></div>
+        <div class="ji-col fade-cyan"   style="left: 80%; --fall-dur: 20s;   --fall-delay: -17s;  --bass-delay: 6.5s;">01ワヰヱヲ10&lt;&gt;アイウエオ01#$カキクケコ10%&amp;サシスセソ<span class="ji-head">&gt;</span></div>
+        <div class="ji-col fade-pink"   style="left: 86%; --fall-dur: 23.5s; --fall-delay: -21s;  --bass-delay: 7s;">10タチツテト01#ナニヌネノ10$%&amp;ハヒフヘホ01&lt;&gt;マミムメモ<span class="ji-head">%</span></div>
+        <div class="ji-col fade-yellow" style="left: 92%; --fall-dur: 21.5s; --fall-delay: -8s;   --bass-delay: 7.5s;">01ヤユヨ10ラリルレロ01#$%ワヰヱヲ10&amp;&lt;&gt;アイウエオ<span class="ji-head">0</span></div>
+        <div class="ji-scanline"></div>
+        <div class="ji-vignette"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         STAGE 5 — CLI, Single Agent, YOLO
+    ══════════════════════════════════════════ -->
+    <section class="stage-slide">
+      <div class="stage-header">
+        <span class="stage-num">Stage 05</span>
+        <h2 class="stage-title">CLI &mdash; Single Agent, YOLO</h2>
+      </div>
+      <div class="stage-visual" style="min-height: 260px;">
+        <div class="screen" style="width: 86%;">
+          <div class="titlebar">
+            <span class="dot" style="background:#f97e72;"></span>
+            <span class="dot" style="background:#fede5d;"></span>
+            <span class="dot" style="background:#72f1b8;"></span>
+            <span style="margin-left:0.6em;">~ &mdash; claude &nbsp;&nbsp;<span style="color:var(--pink);">[no IDE]</span></span>
+          </div>
+          <div class="body" style="padding: 0.6em 1em; font-size: 0.58em; line-height: 1.45;">
+            <div><span class="usr">$</span> claude --dangerously-skip-permissions</div>
+            <div style="margin-top:0.25em;" class="ai">&gt; rewrite the auth middleware to use sessions</div>
+            <div style="margin-top:0.35em;" class="ai">&gt; planning...</div>
+            <div class="ok">+ src/auth/session.ts &nbsp;<span class="sub">(new, 142 lines)</span></div>
+            <div class="ok">+ src/auth/token.ts &nbsp;<span class="sub">(new, 68 lines)</span></div>
+            <div style="color:var(--orange);">- src/legacy-auth.ts &nbsp;<span class="sub">(deleted)</span></div>
+            <div class="sub">~ 42 more files touched&hellip;</div>
+            <div style="margin-top:0.3em;" class="ai">&gt; running tests&hellip;</div>
+            <div class="ok">+ 128 passed &nbsp;<span class="sub">0 failed</span></div>
+            <div style="margin-top:0.2em;"><span class="ok">+ done in 4m 12s</span> &nbsp;<span class="cursor">▌</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-legend">
+        <span class="stage-chip"><span class="k">workspace</span> &nbsp;TERMINAL ONLY</span>
+        <span class="stage-chip hot"><span class="k">agents</span> &nbsp;ONE AT A TIME</span>
+        <span class="stage-chip ok"><span class="k">output</span> &nbsp;SCROLLING DIFFS</span>
+      </div>
+      <div class="stage-caption">
+        You live in the terminal now. One agent, one task at a time. Diffs scroll; you barely look.
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Recommendations
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Recommendations</div>
+      <h2>Where should <em>you</em> start?</h2>
+      <div class="cols cols-2" style="gap:1.2rem; margin-top:1rem;">
+        <div class="rec-card who">
+          <div class="who-label">If you're a programmer at Stage 1</div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="flex:1;">
+              <div class="rec-who">Start here:</div>
+              <div class="rec-target">Stage 2<small>coding agent in IDE</small></div>
+            </div>
+            <div class="rec-arrow">→</div>
+          </div>
+          <div style="margin-top:0.9rem; padding-top:0.7rem; border-top:1px solid rgba(3,237,249,0.3); font-size:0.78em; color:var(--cyan); text-shadow:0 0 6px var(--cyan); text-align:center; letter-spacing:0.08em;">
+            Need to build trust
+          </div>
+        </div>
+        <div class="rec-card go">
+          <div class="go-label">If you're not a programmer</div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="flex:1;">
+              <div class="rec-who">Jump straight to:</div>
+              <div class="rec-target">Stage 5<small>CLI, single agent, YOLO</small></div>
+            </div>
+            <div class="rec-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Practical Recommendations
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Recommendations</div>
+      <h2>How to work with it</h2>
+      <ul style="margin-top:0.8rem; font-size:0.76em; line-height:1.5; list-style:none; padding:0;">
+        <li style="margin-bottom:0.75rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--pink); text-shadow:0 0 8px var(--pink);">&raquo;</span>
+          <span style="color:var(--pink);">Tell it what you want</span> &mdash; then ask if it has any questions.
+        </li>
+        <li style="margin-bottom:0.75rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--cyan); text-shadow:0 0 8px var(--cyan);">&raquo;</span>
+          A good place to start: ask it to <span class="blue">make plots for you</span>.
+        </li>
+        <li style="margin-bottom:0.75rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--yellow); text-shadow:0 0 8px var(--yellow);">&raquo;</span>
+          Don&rsquo;t understand its suggestion? <span class="yellow">Ask.</span> It&rsquo;s incredibly patient &mdash; an efficient way to learn.
+        </li>
+        <li style="margin-bottom:0.75rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--pink); text-shadow:0 0 8px var(--pink);">&raquo;</span>
+          Not sure what to do next? Ask it for <span style="color:var(--pink);">possible future directions</span>.
+        </li>
+        <li style="margin-bottom:0.2rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--cyan); text-shadow:0 0 8px var(--cyan);">&raquo;</span>
+          <span class="blue">Push the limits.</span> Don&rsquo;t think it can do it? Try it anyway &mdash; you might be surprised. Worst case, you lost a couple of minutes.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Quotes
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">One case</div>
+      <h2>Voices from the trenches</h2>
+      <div style="margin-top:0.8rem; display:flex; justify-content:center;">
+        <div class="quote-card" style="max-width:700px; width:100%;">
+          <div class="mark">&ldquo; &rdquo;</div>
+          <div class="who">Wojciech</div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:1.4rem; font-size:0.82em; color:var(--yellow); text-shadow:0 0 8px var(--yellow); font-style:italic;">
+        Start a new project, rather than edit an existing one.
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Tools
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Build</div>
+      <h2>Tools</h2>
+      <p style="margin-top:0.4rem; font-size:0.82em; color:var(--subtext); line-height:1.4;">
+        A <span class="blue">small tool or personal software</span> &mdash; now an <span class="yellow">afternoon</span>, not a quarter.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.7rem;">
+        <div class="example-card">
+          <div class="name">Dominik</div>
+          <div class="proj">Paper screening tool</div>
+        </div>
+        <div class="example-card" style="border-left-color: var(--pink);">
+          <div class="name" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan);">Nikola</div>
+          <div class="proj">Periodically searching vinyls</div>
+        </div>
+        <div class="example-card" style="border-left-color: var(--green);">
+          <div class="name">Joakim</div>
+          <div class="proj">Speech-to-text</div>
+        </div>
+        <div class="example-card" style="border-left-color: var(--yellow);">
+          <div class="name" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan);">Qian</div>
+          <div class="proj">Automatic work software &mdash; detects project, calculates costs, drafts emails</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Limitations
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Know before you go</div>
+      <h2>Limitations</h2>
+      <p style="margin-top:0.3rem; font-size:0.72em; color:var(--subtext); font-style:italic;">
+        Limitations change quickly &mdash; this field changes quickly.
+      </p>
+      <ul style="margin-top:0.7rem; font-size:0.78em; line-height:1.45; list-style:none; padding:0;">
+        <li style="margin-bottom:0.65rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--pink); text-shadow:0 0 8px var(--pink);">&raquo;</span>
+          <span style="color:var(--pink);">Merge sort.</span>
+        </li>
+        <li style="margin-bottom:0.65rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--cyan); text-shadow:0 0 8px var(--cyan);">&raquo;</span>
+          <span class="blue">Bad with visuals</span> &mdash; it can&rsquo;t easily see what you see on screen. But there are workarounds.
+        </li>
+        <li style="margin-bottom:0.2rem; padding-left:1.6rem; position:relative;">
+          <span style="position:absolute; left:0; color:var(--yellow); text-shadow:0 0 8px var(--yellow);">&raquo;</span>
+          When <span class="yellow">how</span> the code works matters &mdash; not just the output &mdash; you&rsquo;ll need to read what it writes and verify it.
+        </li>
+      </ul>
+      <p style="margin-top:1.1rem; text-align:center; font-size:0.95em; color:var(--cyan); text-shadow:0 0 10px var(--cyan); font-style:italic;">
+        Can the audience think of more?
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Trial sign-up
+    ══════════════════════════════════════════ -->
+    <section class="section-divider">
+      <div class="section-label" style="color:var(--cyan); text-shadow:0 0 10px var(--cyan);">Try it yourself</div>
+      <h1 style="font-size:2.6em; margin-top:0.3rem;">Claude AI trial</h1>
+      <p style="margin-top:1.2rem; font-size:0.95em; color:var(--text);">
+        You can <span class="yellow">sign up</span> &mdash; see the email from <span class="blue">Jarda</span>.
+      </p>
+    </section>
+
+  </div>
+</div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/markdown.js"></script>
+<script src="vendor/reveal/plugin/highlight.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# conda-forge env for the manim scenes (pycairo/pango have no macOS wheels on PyPI).
+#   MAMBA_ROOT_PREFIX=~/.local/share/mamba micromamba create -f environment.yml
+name: manim
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - manim=0.22.1

@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Components. Every repeating layout is a class here; slides carry no
+   inline style= attributes.
+   ========================================================================== */
+
+/* --- Kicker: small label above a content slide's title ----------------- */
+
+.reveal .kicker {
+  font-family: var(--mono);
+  font-size: 11pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.reveal .kicker b { color: var(--accent); font-weight: 500; }
+
+/* --- Text helpers ------------------------------------------------------- */
+
+.reveal .lede { font-size: 24pt; line-height: 1.35; }
+.reveal .dim { color: var(--ink-2); }
+.reveal .muted { color: var(--muted); }
+.reveal .hl { color: var(--accent); }
+.reveal .small, .reveal .small li { font-size: 16pt; }
+
+.reveal .footnote {
+  position: absolute;
+  left: var(--pad-x);
+  right: 120px;
+  bottom: 16px;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* --- Layout ------------------------------------------------------------- */
+
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.stack--loose { gap: 30px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.cols--l40 { grid-template-columns: 2fr 3fr; }
+
+/* --- Title slide -------------------------------------------------------- */
+
+/* reveal sets display:block on every <section>, so centring needs an inner
+   full-height box: <section class="title-slide"><div class="center">… */
+.center { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+
+.reveal .title-slide h1 { margin-bottom: 18px; }
+.reveal .title-slide .subtitle { font-size: 22pt; color: var(--ink-2); margin-bottom: 48px; }
+.reveal .title-slide .byline { font-size: 18pt; }
+.reveal .title-slide .affiliation { font-size: 15pt; color: var(--muted); }
+.title-slide .center::before {   /* one short accent rule, the deck's only ornament */
+  content: "";
+  width: 56px;
+  height: 3px;
+  margin-bottom: 28px;
+  background: var(--accent);
+}
+
+/* --- Part divider ------------------------------------------------------- */
+
+.reveal .divider .divider__num {
+  font-family: var(--mono);
+  font-size: 13pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.reveal .divider h2 { font-size: 46pt; margin: 0; }
+.reveal .divider .divider__sub { margin-top: 16px; color: var(--ink-2); }
+
+/* --- Numbered list with big serif numerals ------------------------------ */
+
+.reveal ol.big-list { list-style: none; padding: 0; counter-reset: big; }
+.reveal ol.big-list li {
+  counter-increment: big;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 26pt;
+}
+.reveal ol.big-list li + li { margin-top: 0.6em; }
+.reveal ol.big-list li::before {
+  content: counter(big);
+  font-family: var(--head);
+  font-size: 34pt;
+  color: var(--accent);
+  width: 0.8em;
+  flex: none;
+}
+
+/* --- Figure: framed image + caption ------------------------------------- */
+
+.figure { margin: 0; }
+.figure__img {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.reveal .caption { margin-top: 10px; font-size: 13pt; color: var(--muted); }
+
+
+.cols--l55 { grid-template-columns: 11fr 9fr; }
+
+/* --- File tree and terminal (monospace panels) ------------------------- */
+
+.reveal pre.tree, .reveal pre.term {
+  margin: 0;
+  box-shadow: none;
+  width: auto;
+  font-family: var(--mono);
+  font-size: 12.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 22px;
+  white-space: pre;
+  overflow: hidden;
+}
+.tree__dir { color: var(--ink); font-weight: 500; }
+.tree__note { color: var(--muted); }
+.tree__hl { color: var(--accent); font-weight: 500; }
+.reveal pre.term { background: #23221f; color: #e8e5dc; border-color: #23221f; }
+.term__prompt { color: #8fb3d6; }
+.term__bad { color: #e8927c; }
+
+/* --- Command + what it does ------------------------------------------- */
+
+.reveal .cmd__name { font-family: var(--mono); font-size: 16pt; color: var(--accent); }
+.reveal .cmd__what { font-size: 16pt; color: var(--ink-2); margin-top: 4px; }
+
+
+.cols--even-top { align-items: start; }
+
+/* --- Code panel (same look as .tree) ----------------------------------- */
+
+.reveal pre.code {
+  margin: 0;
+  box-shadow: none;
+  width: auto;
+  font-family: var(--mono);
+  font-size: 12.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 22px;
+  white-space: pre;
+  overflow: hidden;
+}
+.code__c { color: var(--muted); }
+.code__hl { color: var(--accent); font-weight: 500; }
+
+/* --- Callout: tinted panel with an accent spine ------------------------ */
+
+.reveal .callout {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 18px;
+}
+.reveal .callout p { font-size: 18pt; }
+
+.reveal ul.list-md li { font-size: 18pt; }

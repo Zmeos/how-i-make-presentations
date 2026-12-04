@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's better than Claude Code? — Joakim Skarding</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/reveal/theme/black.css">
+  <link rel="stylesheet" href="vendor/reveal/plugin/monokai.css">
+  <style>
+    /* ── Synthwave palette ── */
+    :root {
+      --bg:      #0d0a1e;
+      --surface: #1a1033;
+      --overlay: #2d1b5e;
+      --text:    #f0e6ff;
+      --subtext: #a89bc2;
+      --pink:    #ff7edb;
+      --cyan:    #03edf9;
+      --orange:  #f97e72;
+      --yellow:  #fede5d;
+      --green:   #72f1b8;
+      --purple:  #c792ea;
+      --magenta: #ea26ab;
+      /* legacy aliases used inline */
+      --blue:  var(--cyan);
+      --teal:  var(--green);
+      --mauve: var(--purple);
+      --peach: var(--orange);
+      --red:   var(--pink);
+    }
+
+    /* ── Scanline CRT overlay ── */
+    .reveal-viewport::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.07) 0px,
+        rgba(0,0,0,0.07) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Base ── */
+    .reveal-viewport { background: var(--bg); }
+    .reveal { font-family: 'JetBrains Mono', 'Fira Code', monospace; color: var(--text); }
+    .reveal .slides section { text-align: left; }
+
+    /* ── Headings ── */
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Orbitron', 'JetBrains Mono', monospace;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+    .reveal h1 {
+      color: var(--pink);
+      text-shadow:
+        0 0 6px var(--pink),
+        0 0 18px var(--magenta);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+    .reveal h2 {
+      color: var(--cyan);
+      text-shadow: 0 0 5px var(--cyan), 0 0 14px var(--cyan);
+    }
+    .reveal h3 { color: var(--green); text-shadow: 0 0 6px var(--green); }
+
+    @keyframes glow-pulse {
+      0%, 100% { text-shadow: 0 0 6px var(--pink), 0 0 18px var(--magenta); }
+      50%       { text-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink), 0 0 50px var(--magenta); }
+    }
+    @keyframes glow-pulse-cyan {
+      0%, 100% { text-shadow: 0 0 6px var(--cyan), 0 0 18px var(--cyan); }
+      50%       { text-shadow: 0 0 10px var(--cyan), 0 0 30px var(--cyan), 0 0 60px var(--cyan); }
+    }
+    .title-slide h1 { color: var(--cyan); animation: glow-pulse-cyan 3s ease-in-out infinite; }
+
+    /* ── Title slide ── */
+    .title-slide { text-align: center !important; position: relative; overflow: visible; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 6%; }
+    .title-slide h1 { font-size: 1.9em; margin-bottom: 0.15em; position: relative; z-index: 3; }
+    .title-slide .subtitle { color: var(--subtext); font-size: 0.95em; margin-bottom: 0.6em; position: relative; z-index: 3; }
+    .title-slide .author { color: var(--purple); font-size: 0.85em; text-shadow: 0 0 10px var(--purple); position: relative; z-index: 3; }
+
+    /* ── Synthwave scene — true fullscreen ── */
+    .sw-scene {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      overflow: hidden;
+      /* Sky gradient — radial glow masked to the top half only */
+      background:
+        linear-gradient(to bottom, transparent 62%, var(--bg) 74%),
+        radial-gradient(ellipse 120% 80% at 50% 68%,
+          var(--yellow)  0%,
+          var(--orange)  12%,
+          var(--pink)    28%,
+          var(--magenta) 44%,
+          #2a0a3e        60%,
+          var(--bg)      78%
+        );
+    }
+    /* Dark-to-transparent overlay so title text stays readable */
+    .sw-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to bottom,
+        rgba(13,10,30,0.92) 0%,
+        rgba(13,10,30,0.55) 22%,
+        transparent 42%,
+        rgba(234,38,171,0.18) 58%,
+        rgba(3,237,249,0.07) 100%
+      );
+    }
+    /* The sun — flat bottom sits on the grid horizon */
+    .sw-sun {
+      position: absolute;
+      bottom: 27%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 350px;
+      border-radius: 700px 700px 0 0;
+      background: linear-gradient(to bottom,
+        var(--yellow) 0%,
+        var(--orange) 35%,
+        var(--pink)   70%,
+        var(--magenta) 100%
+      );
+      box-shadow: 0 0 80px var(--orange), 0 0 180px var(--pink), 0 0 320px var(--magenta);
+      overflow: hidden;
+    }
+    /* Horizontal stripe cutouts */
+    .sw-sun::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 12px,
+        var(--bg) 12px,
+        var(--bg) 17px
+      );
+    }
+    /* Grid floor — bottom half of slide */
+    .sw-grid {
+      position: absolute;
+      bottom: 0; left: -30%; right: -30%;
+      height: 48%;
+      overflow: hidden;
+    }
+    .sw-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right,  rgba(3,237,249,0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3,237,249,0.6) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: rotateX(58deg) scaleX(1.4) translateY(-5%);
+      transform-origin: center bottom;
+      animation: grid-scroll 3.5s linear infinite;
+      filter: drop-shadow(0 0 6px var(--cyan));
+    }
+    @keyframes grid-scroll {
+      from { background-position-y: 0; }
+      to   { background-position-y: 44px; }
+    }
+
+    /* ── kbd ── */
+    .reveal kbd, kbd {
+      background: var(--overlay);
+      color: var(--cyan);
+      border-radius: 4px;
+      padding: 0.05em 0.4em;
+      font-size: 0.85em;
+      font-family: inherit;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 6px var(--cyan), inset 0 0 4px rgba(3,237,249,0.1);
+    }
+
+    /* ── Utility colors ── */
+    .blue   { color: var(--cyan); }
+    .green  { color: var(--green); }
+    .mauve  { color: var(--purple); }
+    .teal   { color: var(--green); }
+    .yellow { color: var(--yellow); }
+    .peach  { color: var(--orange); }
+    .sub    { color: var(--subtext); }
+
+    /* ── Layout ── */
+    .cols { display: grid; gap: 2rem; }
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    /* ── Plugin cards ── */
+    .plugin-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,126,219,0.5);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      box-shadow: 0 0 12px rgba(255,126,219,0.15), inset 0 0 8px rgba(255,126,219,0.04);
+    }
+    .plugin-card .name { color: var(--cyan); font-size: 0.75em; margin-bottom: 0.2em; text-shadow: 0 0 8px var(--cyan); }
+    .plugin-card .desc { color: var(--text); font-size: 0.7em; line-height: 1.4; }
+
+    /* ── Tables ── */
+    .reveal table { font-size: 0.78em; width: 100%; }
+    .reveal table th { color: var(--pink); font-weight: normal; border-bottom: 1px solid var(--overlay); text-shadow: 0 0 6px var(--pink); }
+    .reveal table td { padding: 0.35em 0.5em; border-bottom: 1px solid var(--overlay); }
+    .reveal table td:last-child { color: var(--cyan); text-align: right; text-shadow: 0 0 6px var(--cyan); }
+
+    /* ── Concept ── */
+    .concept { text-align: center; font-size: 1.1em; color: var(--subtext); margin-top: 1.5em; }
+
+    /* ── Tmux diagram ── */
+    .tmux-diagram { display: flex; gap: 0.5rem; margin-top: 1rem; font-size: 0.78em; }
+    .tmux-diagram .box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--overlay);
+      border-radius: 6px;
+      padding: 0.8rem;
+      text-align: center;
+      box-shadow: 0 0 14px rgba(3,237,249,0.1);
+    }
+    .tmux-diagram .box .label { color: var(--subtext); font-size: 0.75em; margin-bottom: 0.3em; }
+    .tmux-diagram .box .value { color: var(--cyan); font-size: 1em; }
+
+    /* ── Pane demo ── */
+    .pane-demo {
+      display: grid;
+      gap: 4px;
+      background: var(--overlay);
+      border-radius: 8px;
+      padding: 4px;
+      margin-top: 1rem;
+      font-size: 0.7em;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(3,237,249,0.2);
+    }
+    .pane-demo .pane { background: var(--surface); border-radius: 4px; padding: 0.6rem 0.8rem; color: var(--subtext); font-size: 0.9em; }
+    .pane-demo .pane .prompt { color: var(--green); text-shadow: 0 0 6px var(--green); }
+
+    /* ── Steps ── */
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.28rem 0;
+      border-bottom: 1px solid var(--overlay);
+      font-size: 0.78em;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps .num { color: var(--pink); font-size: 1em; min-width: 1.4em; font-weight: bold; text-shadow: 0 0 8px var(--pink); }
+
+    /* ── Code blocks ── */
+    .reveal pre {
+      width: 100%;
+      box-shadow: 0 0 22px rgba(3,237,249,0.15);
+      border: 1px solid rgba(3,237,249,0.5);
+      border-radius: 8px;
+    }
+    .reveal pre code { font-size: 0.78em; padding: 1rem; }
+
+    /* ── Pill ── */
+    .pill { display: inline-block; background: var(--overlay); border-radius: 999px; padding: 0.15em 0.7em; font-size: 0.75em; margin-right: 0.3em; }
+
+    /* ── URL block ── */
+    .reveal a { color: var(--cyan); }
+    .url-block {
+      background: var(--surface);
+      border: 1px solid var(--pink);
+      border-radius: 8px;
+      padding: 0.5rem 1.2rem;
+      color: var(--pink);
+      font-size: 0.85em;
+      text-align: center;
+      margin-top: 0.6rem;
+      box-shadow: 0 0 18px rgba(255,126,219,0.3), inset 0 0 10px rgba(255,126,219,0.06);
+      text-shadow: 0 0 8px var(--pink);
+    }
+
+    /* ── Part divider ── */
+    .part-divider { text-align: center !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+    .part-num { font-family: 'Orbitron', monospace; font-size: 0.55em; color: var(--pink); text-transform: uppercase; letter-spacing: 0.35em; margin-bottom: 0.4em; text-shadow: 0 0 12px var(--pink); }
+    .part-divider h2 { font-size: 1.6em; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.55em;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.6em;
+      text-shadow: 0 0 8px var(--pink);
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 1 — Title
+    ══════════════════════════════════════════ -->
+    <section class="title-slide">
+      <h1 style="font-size:1.9em; margin-bottom:0.1em;">What's better than Claude Code?</h1>
+      <div class="subtitle" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan); font-size:1em; margin-bottom:0.8em;">Many claude codes!</div>
+      <div class="author" style="color:var(--cyan); text-shadow: 0 0 8px var(--cyan);">Joakim Skarding</div>
+      <div class="sw-scene">
+        <div class="sw-sun"></div>
+        <div class="sw-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 2 — Agenda
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Today</div>
+      <h2>What we'll cover</h2>
+      <ul class="steps" style="margin-top:0.8rem;">
+        <li>
+          <span class="num" style="color:var(--pink);">1</span>
+          <span><span class="blue">What is tmux</span> — concepts, workflow, and why it fixes Claude Code's biggest pain points</span>
+        </li>
+        <li>
+          <span class="num" style="color:var(--cyan);">2</span>
+          <span><span class="green">Making tmux awesome</span> — hotkeys, config, plugins. Ends with a live demo.</span>
+        </li>
+        <li>
+          <span class="num" style="color:var(--purple);">3</span>
+          <span><span class="mauve">Docker + skip permissions</span> — give Claude full access, safely isolated in a container</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PART 1 DIVIDER
+    ══════════════════════════════════════════ -->
+    <section class="part-divider">
+      <div class="part-num">Part I</div>
+      <h2>What is tmux?</h2>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Where we are (Yegge stages)
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Context · Steve Yegge — <em>Welcome to Gas Town</em></div>
+      <h2>8 stages of AI adoption</h2>
+      <img src="assets/ai-adoption-stages.webp"
+           style="width:80%; max-height:60%; object-fit:contain; margin-top:0.5rem; border-radius:6px; display:block; margin-left:auto; margin-right:auto;">
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 3 — The problem (Motivation)
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Motivation</div>
+      <h2>Claude Code is great. Here's the catch.</h2>
+      <div class="cols cols-2" style="margin-top:0.5rem; gap:0.6rem;">
+        <div class="plugin-card">
+          <div class="name">Severe context switching</div>
+          <div class="desc">Jumping between tasks breaks your flow. Every switch costs minutes of re-orientation.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">One task at a time</div>
+          <div class="desc">While Claude rewrites your auth module, you're blocked waiting for it to finish.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">No side-by-side</div>
+          <div class="desc">Can't watch tests run or logs stream next to Claude without alt-tabbing constantly.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">Context lost on close</div>
+          <div class="desc">Every new terminal is a blank slate. Your layout, history, running jobs — gone.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 3 — Enter tmux
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Solution</div>
+      <h2>Enter tmux</h2>
+      <p class="sub" style="font-size:0.82em; margin-bottom:0.7em;">
+        A <span class="blue">terminal multiplexer</span> that makes Claude Code dramatically more powerful.
+        One tool, three superpowers.
+      </p>
+      <div class="cols cols-3">
+        <div class="plugin-card">
+          <div class="name">Stay alive</div>
+          <div class="desc">Sessions persist through disconnects and reboots. Claude keeps running while you're away.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">Parallelize</div>
+          <div class="desc">Run multiple Claude agents simultaneously — one per pane, each on its own branch.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">See everything</div>
+          <div class="desc">Claude in one pane, tests or logs in another. Watch it work in real time.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 4 — Three concepts
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">tmux basics</div>
+      <h2>Three concepts</h2>
+      <div class="tmux-diagram">
+        <div class="box">
+          <div class="label">Session</div>
+          <div class="value">a project</div>
+          <div class="sub" style="font-size:0.85em; margin-top:0.4em;">e.g. <span class="blue">myapp</span></div>
+        </div>
+        <div class="box" style="border-color: var(--mauve);">
+          <div class="label" style="color:var(--mauve);">Window</div>
+          <div class="value" style="color:var(--mauve);">a task</div>
+          <div class="sub" style="font-size:0.85em; margin-top:0.4em;">e.g. <span class="mauve">myapp</span> · <span class="mauve">scratch</span></div>
+        </div>
+        <div class="box" style="border-color: var(--green);">
+          <div class="label" style="color:var(--green);">Pane</div>
+          <div class="value" style="color:var(--green);">a split</div>
+          <div class="sub" style="font-size:0.85em; margin-top:0.4em;">Claude <span class="green">|</span> logs</div>
+        </div>
+      </div>
+      <p class="concept" style="margin-top:0.6em;">Session → Windows → Panes</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 5 — The Claude Code workflow
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Workflow</div>
+      <h2>The Claude Code workflow</h2>
+      <div class="pane-demo" style="grid-template-columns:1fr 1fr; grid-template-rows: auto auto; margin-top:0.6rem;">
+        <div class="pane">
+          <div class="prompt">$ claude  <span style="color:var(--pink);">[feature/auth]</span></div>
+          <div style="color:var(--subtext); font-size:0.8em; margin-top:0.2em;"><span class="green">✓</span> src/auth.ts updated</div>
+        </div>
+        <div class="pane">
+          <div class="prompt">$ claude  <span style="color:var(--yellow);">[feature/api]</span></div>
+          <div style="color:var(--subtext); font-size:0.8em; margin-top:0.2em;"><span class="green">✓</span> routes/api.ts updated</div>
+        </div>
+        <div class="pane">
+          <div class="prompt">$ claude  <span style="color:var(--cyan);">[fix/memory-leak]</span></div>
+          <div style="color:var(--subtext); font-size:0.8em; margin-top:0.2em;"><span class="green">✓</span> workers/pool.ts patched</div>
+        </div>
+        <div class="pane">
+          <div class="prompt">$ claude  <span style="color:var(--purple);">[chore/docs]</span></div>
+          <div style="color:var(--subtext); font-size:0.8em; margin-top:0.2em;"><span class="green">✓</span> docs/api.md generated</div>
+        </div>
+      </div>
+      <p class="concept" style="font-size:0.78em; margin-top:0.5em;">Four branches. Four Claudes. All running simultaneously.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 7 — Persistence
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Persistence</div>
+      <h2>Never lose your session</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem; margin-top:0.5rem;">
+        <div>
+          <ul style="font-size:0.82em; line-height:1.6;">
+            <li><span class="blue">SSH drops?</span> Claude keeps running. Just reattach.</li>
+            <li><span class="green">Laptop closes?</span> Session lives on the remote server.</li>
+<li><span class="teal">Back from lunch?</span> Pick up exactly where you left off.</li>
+          </ul>
+        </div>
+        <div>
+          <pre><code class="language-bash">
+# Leave Claude running, close your terminal
+prefix + d              # detach
+
+# Come back later and reattach
+tmux attach -t myapp
+
+# List all running sessions
+tmux ls
+          </code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PART 2 DIVIDER
+    ══════════════════════════════════════════ -->
+    <section class="part-divider">
+      <div class="part-num" style="color:var(--cyan); text-shadow: 0 0 12px var(--cyan);">Part II</div>
+      <h2>Making tmux awesome</h2>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Vanilla tmux pain points
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Motivation</div>
+      <h2>Vanilla tmux is rough around the edges</h2>
+      <div class="cols cols-2" style="margin-top:0.5rem; gap:0.6rem;">
+        <div class="plugin-card">
+          <div class="name">Ctrl-b is painful</div>
+          <div class="desc">The default prefix clashes with readline and requires an awkward hand stretch. You'll press it hundreds of times a day.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">No clipboard integration</div>
+          <div class="desc">Copying text in copy mode stays inside tmux. Getting it to your system clipboard requires extra setup.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">Sessions die on reboot</div>
+          <div class="desc">Your carefully arranged panes and running agents are gone after a restart. No way to restore them out of the box.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">Navigation needs the prefix</div>
+          <div class="desc">Every pane switch is prefix + arrow. With four Claude agents running, that adds up fast.</div>
+        </div>
+      </div>
+      <p class="concept" style="font-size:0.78em; margin-top:0.5rem;">A bit of config and a few plugins fix all of this.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 9 — Splitting the screen
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">tmux basics</div>
+      <h2>Splitting the screen</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem;">
+        <div>
+          <table>
+            <tr><th>Action</th><th>Key</th></tr>
+            <tr><td>Split vertically</td><td><kbd>prefix + |</kbd></td></tr>
+            <tr><td>Split horizontally</td><td><kbd>prefix + -</kbd></td></tr>
+            <tr><td>Navigate panes</td><td><kbd>Ctrl+Alt+h/j/k/l</kbd></td></tr>
+            <tr><td>Zoom a pane</td><td><kbd>prefix + z</kbd></td></tr>
+            <tr><td>Close pane</td><td><kbd>prefix + x</kbd></td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="pane-demo" style="grid-template-columns:1fr 1fr; grid-template-rows: auto auto;">
+            <div class="pane" style="grid-column:1/2; grid-row:1/2;">
+              <div class="prompt">$ claude</div>
+              <div style="color:var(--subtext);">Writing tests…</div>
+            </div>
+            <div class="pane" style="grid-column:2/3; grid-row:1/2;">
+              <div class="prompt">$ npm test --watch</div>
+              <div style="color:var(--green);">✓ 42 passing</div>
+            </div>
+            <div class="pane" style="grid-column:1/3; grid-row:2/3;">
+              <div class="prompt">$ git diff</div>
+              <div style="color:var(--subtext);">src/auth.ts · src/user.ts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 10 — Managing windows
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">tmux basics</div>
+      <h2>Managing windows</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem;">
+        <div>
+          <table style="width:100%;">
+            <colgroup><col style="width:55%;"><col style="width:45%;"></colgroup>
+            <tr><th>Action</th><th>Key</th></tr>
+            <tr><td>New window</td><td style="white-space:nowrap;"><kbd>prefix + c</kbd></td></tr>
+            <tr><td>Rename window</td><td style="white-space:nowrap;"><kbd>prefix + ,</kbd></td></tr>
+            <tr><td>Next / previous</td><td style="white-space:nowrap;"><kbd>prefix + n / p</kbd></td></tr>
+            <tr><td>Jump to window #</td><td style="white-space:nowrap;"><kbd>prefix + 0–9</kbd></td></tr>
+            <tr><td>List &amp; switch</td><td style="white-space:nowrap;"><kbd>prefix + w</kbd></td></tr>
+            <tr><td>Close window</td><td style="white-space:nowrap;"><kbd>prefix + &amp;</kbd></td></tr>
+          </table>
+        </div>
+        <div>
+          <p style="font-size:0.82em; color:var(--subtext); margin-bottom:0.8em;">
+            Name windows after the task, not the tool — you'll thank yourself
+            when you have four Claude agents running.
+          </p>
+          <pre><code class="language-bash">
+# Create a named window
+tmux new-window -n auth-refactor
+
+# Rename current window
+tmux rename-window docs
+          </code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 11 — Configuration highlights
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">My setup</div>
+      <h2>Configuration highlights</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem; margin-top:0.5rem;">
+        <div>
+          <ul style="font-size:0.78em; line-height:1.4; margin:0; padding:0; list-style:none;">
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="blue">Prefix:</span> <kbd>Ctrl-Space</kbd> — ergonomic, no conflict</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="green">Split:</span> <kbd>|</kbd> and <kbd>-</kbd> — intuitive directions</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="mauve">Navigate:</span> <kbd>Ctrl+Alt+hjkl</kbd> — no prefix needed</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="teal">Theme:</span> Catppuccin Mocha — easy on the eyes</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="yellow">Status bar:</span> session name + time, per-session color</li>
+            <li style="padding:0.28em 0;"><span class="peach">Copy mode:</span> vi-style, <kbd>v</kbd> to select, <kbd>y</kbd> to yank</li>
+          </ul>
+        </div>
+        <div>
+          <pre><code class="language-bash">
+# Prefix
+set -g prefix C-Space
+
+# Splits stay in current dir
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+
+# Navigate without prefix
+bind -n C-M-h select-pane -L
+bind -n C-M-l select-pane -R
+
+# Per-session status color
+tmux set-option -t myapp \
+  @catppuccin_status_background "#89b4fa"
+          </code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 12 — Plugins
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Plugins</div>
+      <h2>Plugins worth knowing</h2>
+      <div class="cols cols-2" style="gap:0.35rem; margin-top:0.3rem;">
+        <div class="plugin-card">
+          <div class="name">tpm</div>
+          <div class="desc">Plugin manager — install everything else from here.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-sensible</div>
+          <div class="desc">Sane defaults out of the box.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-resurrect</div>
+          <div class="desc">Save &amp; restore full session layout across reboots.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-continuum</div>
+          <div class="desc">Auto-saves every 15 min. Sessions survive anything.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-yank</div>
+          <div class="desc">Copy to system clipboard from copy mode.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-floax</div>
+          <div class="desc">Floating pane overlay — <kbd>prefix + p</kbd> for a quick Claude aside.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">tmux-pain-control</div>
+          <div class="desc">Sane pane navigation and resizing bindings.</div>
+        </div>
+        <div class="plugin-card">
+          <div class="name">catppuccin/tmux</div>
+          <div class="desc">Catppuccin status bar theme.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Demo
+    ══════════════════════════════════════════ -->
+    <section class="part-divider">
+      <div class="part-num" style="color:var(--cyan); text-shadow: 0 0 12px var(--cyan);">Live demo</div>
+      <h2>Let's do it live</h2>
+      <p style="color:var(--subtext); font-size:0.8em; margin-top:0.8em;">prefix + | &nbsp;·&nbsp; prefix + - &nbsp;·&nbsp; Ctrl+Alt+hjkl &nbsp;·&nbsp; prefix + p</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PART 3 DIVIDER
+    ══════════════════════════════════════════ -->
+    <section class="part-divider">
+      <div class="part-num" style="color:var(--purple); text-shadow: 0 0 12px var(--purple);">Part III</div>
+      <h2>Docker + skip permissions</h2>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE — Claude Code in Docker
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Part III</div>
+      <h2>Isolated Claude Code with Docker</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem; margin-top:0.5rem;">
+        <div>
+          <p style="font-size:0.78em; color:var(--subtext); margin-bottom:0.8em;">
+            <kbd>--dangerously-skip-permissions</kbd> lets Claude act without asking for every file operation. That's powerful — and risky on your host machine.
+          </p>
+          <p style="font-size:0.78em; color:var(--subtext);">
+            Run it inside a Docker container instead. Claude gets full autonomy. Your host stays untouched.
+          </p>
+          <ul style="font-size:0.75em; line-height:1.4; margin:0.8em 0 0 0; padding:0; list-style:none;">
+            <li style="padding:0.25em 0; border-bottom:1px solid var(--overlay);"><span class="green">✓</span> No accidental file deletions outside the project</li>
+            <li style="padding:0.25em 0; border-bottom:1px solid var(--overlay);"><span class="green">✓</span> One container per pane = full isolation per agent</li>
+            <li style="padding:0.25em 0;"><span class="green">✓</span> Your <code style="color:var(--cyan);">~/.claude</code> config is shared — settings persist</li>
+          </ul>
+        </div>
+        <div>
+          <pre><code class="language-bash">
+docker run --rm -it \
+  --user $(id -u):$(id -g) \
+  -e TERM=$TERM \
+  -e COLORTERM=$COLORTERM \
+  -v $HOME/.claude:/home/node/.claude \
+  -v $HOME/.claude.json:/home/node/.claude.json \
+  -v .:/workspace claude-code \
+  claude --dangerously-skip-permissions
+          </code></pre>
+          <p style="font-size:0.72em; color:var(--subtext); margin-top:0.5em;">
+            Alias it to <span class="green">claude-docker</span> — one command per pane, four isolated agents running.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 13 — Get started
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Setup</div>
+      <h2>Get started in five steps</h2>
+      <ul class="steps">
+        <li>
+          <span class="num">1</span>
+          <span>Install tmux ≥ 3.2 &nbsp;<span class="sub">— most package managers have it</span></span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span>Install TPM &nbsp;<span class="sub">—</span>
+            <code style="font-size:0.9em; color:var(--green);">git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm</code>
+          </span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span>Copy my <code style="color:var(--blue);">tmux.conf</code> from <code style="color:var(--green);">github.com/Zmeos/modern-tmux</code> → <code style="color:var(--green);">~/.tmux.conf</code></span>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <span>Start tmux, press <kbd>prefix + I</kbd> to install all plugins</span>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <span>Open a window, run <code style="color:var(--green);">claude</code>, split a pane — you're in business</span>
+        </li>
+      </ul>
+      <div class="url-block">
+        github.com/Zmeos/modern-tmux
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 14 — Cheatsheet
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Reference</div>
+      <h2>Cheatsheet</h2>
+      <p style="font-size:0.78em; color:var(--subtext); margin-bottom:0.5rem;">
+        A single-page HTML reference — open it in a browser tab or print it out.
+        Covers all bindings for sessions, windows, panes, copy mode, and plugins.
+      </p>
+      <div class="cols cols-2" style="gap:0.8rem;">
+        <table>
+          <tr><th>Sessions &amp; windows</th><th></th></tr>
+          <tr><td>New session</td><td><kbd>tmux new -s name</kbd></td></tr>
+          <tr><td>Attach</td><td><kbd>tmux attach -t name</kbd></td></tr>
+          <tr><td>Detach</td><td><kbd>prefix + d</kbd></td></tr>
+          <tr><td>New window</td><td><kbd>prefix + c</kbd></td></tr>
+          <tr><td>Switch window</td><td><kbd>prefix + w</kbd></td></tr>
+        </table>
+        <table>
+          <tr><th>Panes</th><th></th></tr>
+          <tr><td>Split →</td><td><kbd>prefix + |</kbd></td></tr>
+          <tr><td>Split ↓</td><td><kbd>prefix + -</kbd></td></tr>
+          <tr><td>Navigate</td><td><kbd>Ctrl+Alt+hjkl</kbd></td></tr>
+          <tr><td>Zoom</td><td><kbd>prefix + z</kbd></td></tr>
+          <tr><td>Floating pane</td><td><kbd>prefix + p</kbd></td></tr>
+        </table>
+      </div>
+      <div class="url-block" style="font-size:0.8em;">
+        github.com/Zmeos/modern-tmux &nbsp;·&nbsp; tmux-cheatsheet.html
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 15 — Recap
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Recap</div>
+      <h2>What we covered</h2>
+      <ul class="steps" style="margin-top:0.4rem;">
+        <li>
+          <span class="num" style="color:var(--pink);">I</span>
+          <span><span class="blue">tmux</span> keeps sessions alive, splits your screen, and lets you run four Claude agents in four panes simultaneously</span>
+        </li>
+        <li>
+          <span class="num" style="color:var(--cyan);">II</span>
+          <span><span class="green">Custom config + plugins</span> make it ergonomic — sensible prefix, vi navigation, floating panes, session restore</span>
+        </li>
+        <li>
+          <span class="num" style="color:var(--purple);">III</span>
+          <span><span class="mauve">Docker + --dangerously-skip-permissions</span> gives Claude full autonomy while keeping your host machine completely safe</span>
+        </li>
+      </ul>
+      <div class="url-block">
+        github.com/Zmeos/modern-tmux
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 16 — Thank you
+    ══════════════════════════════════════════ -->
+    <section class="title-slide">
+      <h1 style="margin-bottom:0.3em;">Thanks</h1>
+      <div class="subtitle">Questions?</div>
+      <div style="margin-top:1.5em; font-size:0.8em; color:var(--subtext);">
+        <div style="margin-bottom:0.5em;">Config &amp; cheatsheet</div>
+        <div class="url-block" style="display:inline-block; padding:0.5em 1.5em;">
+          <a href="https://github.com/Zmeos/modern-tmux">github.com/Zmeos/modern-tmux</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         APPENDIX — How this presentation was made
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Appendix</div>
+      <h2>How this was made</h2>
+      <div class="cols cols-2" style="align-items:start; gap:1.5rem; margin-top:0.5rem;">
+        <div>
+          <ul style="font-size:0.78em; line-height:1.4; margin:0; padding:0; list-style:none;">
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="blue">Framework:</span> <a href="https://revealjs.com">reveal.js</a> — HTML slides in the browser</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="green">Written by:</span> Claude Code in a tmux pane</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="mauve">Edited by:</span> a human in another tmux pane</li>
+            <li style="padding:0.28em 0; border-bottom:1px solid var(--overlay);"><span class="yellow">Theme:</span> custom synthwave CSS — no libraries</li>
+            <li style="padding:0.28em 0;"><span class="peach">Font:</span> Orbitron (headings) + JetBrains Mono (body)</li>
+          </ul>
+        </div>
+        <div>
+          <pre><code class="language-html">
+&lt;!-- minimal reveal.js boilerplate --&gt;
+&lt;link rel="stylesheet" href="reveal.css"&gt;
+&lt;link rel="stylesheet" href="theme/black.css"&gt;
+
+&lt;div class="reveal"&gt;
+  &lt;div class="slides"&gt;
+    &lt;section&gt;Slide one&lt;/section&gt;
+    &lt;section&gt;Slide two&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src="reveal.js"&gt;&lt;/script&gt;
+&lt;script&gt;Reveal.initialize();&lt;/script&gt;
+          </code></pre>
+        </div>
+      </div>
+      <p style="font-size:0.72em; color:var(--subtext); margin-top:0.4em;">
+        Yes — this talk about using Claude Code in tmux was built <em>using</em> Claude Code in tmux.
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         APPENDIX — CLI hotkeys in Claude Code
+    ══════════════════════════════════════════ -->
+    <section>
+      <div class="section-label">Appendix</div>
+      <h2>CLI hotkeys — works in Claude Code too</h2>
+      <p style="font-size:0.8em; color:var(--subtext); margin-bottom:0.8rem;">
+        Claude Code uses readline — the same shortcuts that work in bash/zsh work at its prompt.
+      </p>
+      <div class="cols cols-2" style="gap:1rem;">
+        <table>
+          <tr><th>Navigation</th><th></th></tr>
+          <tr><td>Start of line</td><td><kbd>Ctrl + A</kbd></td></tr>
+          <tr><td>End of line</td><td><kbd>Ctrl + E</kbd></td></tr>
+          <tr><td>Back one word</td><td><kbd>Alt + B</kbd></td></tr>
+          <tr><td>Forward one word</td><td><kbd>Alt + F</kbd></td></tr>
+          <tr><td>Previous command</td><td><kbd>Ctrl + P</kbd></td></tr>
+        </table>
+        <table>
+          <tr><th>Editing</th><th></th></tr>
+          <tr><td>Delete to end of line</td><td><kbd>Ctrl + K</kbd></td></tr>
+          <tr><td>Delete to start of line</td><td><kbd>Ctrl + U</kbd></td></tr>
+          <tr><td>Delete word before</td><td><kbd>Ctrl + W</kbd></td></tr>
+          <tr><td>Delete word after</td><td><kbd>Alt + D</kbd></td></tr>
+          <tr><td>Yank (paste) last kill</td><td><kbd>Ctrl + Y</kbd></td></tr>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/markdown.js"></script>
+<script src="vendor/reveal/plugin/highlight.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+  });
+</script>
+</body>
+</html>

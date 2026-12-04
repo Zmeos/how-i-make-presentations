@@ -1,0 +1,282 @@
+/* ===========================================
+   ILLUMINATED PARCHMENT — theme layer
+   Design tokens, base typography, reveal.js overrides,
+   and the title slide's ambient effects.
+
+   Component classes live in components.css.
+   =========================================== */
+
+:root {
+  /* --- Colour --- */
+  --background-color: #F2E0B6;
+  --primary-color:    #8B5E1A;
+  --secondary-color:  #A07930;
+  --text-color:       #2C1A0E;
+  --muted-color:      #7A5C3A;
+  --accent-color:     #C8941A;
+  --border-color:     #8B5E1A;
+
+  --rule-color:     rgba(139, 94, 26, 0.20);
+  --frame-color:    rgba(139, 94, 26, 0.40);
+  --container-bg:   rgba(139, 94, 26, 0.08);
+  --container-border: #8B5E1A;
+  --shadow-frame:   4px 4px 12px rgba(44, 26, 14, 0.25);
+  --shadow-photo:   2px 2px 6px rgba(44, 26, 14, 0.25);
+
+  --red:   #8B1A1A;
+  --green: #1A5C2A;
+
+  /* --- Type --- */
+  --heading-font: "IM Fell English", Georgia, serif;
+  --body-font:    "Crimson Text", Georgia, serif;
+  --mono-font:    "Courier New", Courier, monospace;
+
+  --base-font-size: 32px;
+  --text-size: 19pt;
+  --h1-size:   44pt;
+  --h2-size:   30pt;
+  --h3-size:   22pt;
+
+  /* --- Space --- */
+  --slide-pad-y: 44px;
+  --slide-pad-x: 64px;
+  --gap:       28px;   /* default column gap  */
+  --gap-tight: 20px;
+  --gap-loose: 36px;
+  --stack:     14px;   /* default vertical rhythm between blocks */
+}
+
+/* ===========================================
+   Slide surface
+   =========================================== */
+
+.reveal-viewport { background: var(--background-color); }
+.reveal .slides  { background: transparent; }
+
+.reveal .slides section {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 40%,
+    rgba(139, 94, 26, 0.04) 100%
+  );
+  border: 1px solid var(--rule-color);
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  text-align: left;
+  box-sizing: border-box;
+  min-height: 100%; /* the framed panel spans the full 720px even when content is short */
+  overflow: hidden; /* NOTE: overflow is silently clipped — run `npm run check` */
+}
+
+/* CSS grid children default to min-width:auto and will blow out the
+   track; this keeps long words and wide images inside their column. */
+.reveal .slides section .split > *,
+.reveal .slides section .pipeline > * { min-width: 0; }
+.reveal p, .reveal li { overflow-wrap: break-word; }
+
+/* ===========================================
+   Base typography
+   =========================================== */
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--primary-color);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.reveal h1 { font-size: var(--h1-size); }
+.reveal h2 {
+  font-size: var(--h2-size);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+.reveal h3 { font-size: var(--h3-size); }
+
+.reveal p, .reveal li {
+  font-family: var(--body-font);
+  font-size: var(--text-size);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.reveal ul { margin-left: 1.2em; }
+.reveal ul li { margin-bottom: 10px; }
+
+.reveal blockquote {
+  border-left: 4px solid var(--accent-color);
+  padding-left: 20px;
+  margin: 16px 0;
+  font-style: italic;
+  background: none;
+  box-shadow: none;
+  width: 100%;
+  box-sizing: border-box; /* without this the border+padding overflow the column */
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 13pt;
+  color: var(--muted-color);
+}
+
+/* Drop-cap first letter for decorated slides */
+.reveal .drop-cap p:first-of-type::first-letter {
+  font-family: var(--heading-font);
+  font-size: 52pt;
+  float: left;
+  line-height: 0.75;
+  margin-right: 8px;
+  margin-top: 4px;
+  color: var(--accent-color);
+}
+
+/* Rubricated (red initial) variant */
+.reveal .rubric {
+  color: var(--red);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* ===========================================
+   Section divider slides
+   =========================================== */
+
+.reveal .slides section.section-divider {
+  /* Reveal writes `display: block` as an INLINE style on the current slide
+     (its `display` config option), so only !important can win here. Without
+     it the section is not a flex container and the centring below is inert. */
+  display: flex !important;
+  /* Sections are content-height by default, which leaves a divider floating in
+     the top third of the frame. A pivot slide has to fill it. */
+  min-height: 100%;
+  background: linear-gradient(160deg, #E8D09A 0%, #F2E0B6 50%, #E8D09A 100%);
+  border: 2px solid var(--border-color);
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.reveal section.section-divider h2 {
+  border: none;
+  font-size: 38pt;
+  color: var(--primary-color);
+  font-style: italic;
+}
+
+/* ===========================================
+   Title slide — ambient perpetual effects
+   Candle flicker · wet-ink sheen · drifting dust motes
+   =========================================== */
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50%      { opacity: 1.00; transform: scale(1.04); }
+}
+
+@keyframes ink-sheen {
+  0%   { background-position: -40% 0; }
+  100% { background-position: 140% 0; }
+}
+
+.reveal section#title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 45% at center 42%,
+    rgba(255, 190, 100, 0.26) 0%,
+    rgba(255, 190, 100, 0.10) 45%,
+    rgba(255, 190, 100, 0) 75%
+  );
+  pointer-events: none;
+  animation: candle-flicker 7s ease-in-out infinite;
+  z-index: 0;
+}
+
+.reveal section#title > * { position: relative; z-index: 2; }
+
+.reveal section#title h1 {
+  /* The italic f's swash rises above the line box, and background-clip: text
+     paints no gradient outside the element's box — the overshoot turns
+     transparent and the glyph looks sheared. Grow the paint box with padding
+     and pull it back with matching negative margins so layout is unchanged. */
+  padding: 0.3em 0.25em;
+  margin: -0.3em -0.25em calc(20px - 0.3em);
+  background-image: linear-gradient(
+    100deg,
+    var(--primary-color) 0%,
+    var(--primary-color) 42%,
+    #E2B04A 50%,
+    var(--primary-color) 58%,
+    var(--primary-color) 100%
+  );
+  background-size: 250% 100%;
+  background-position: -40% 0;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+  animation: ink-sheen 11s linear infinite;
+}
+
+.dust-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 253, 240, 1);
+  box-shadow: 0 0 6px 2px rgba(255, 220, 130, 0.85),
+              0 0 14px 3px rgba(200, 148, 26, 0.35);
+}
+
+@keyframes mote-drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(115vw, -12vh); }
+}
+
+.mote:nth-child(1)  { top: 92%; left: -3%; width: 4px; height: 4px; animation: mote-drift 26s linear infinite; }
+.mote:nth-child(2)  { top: 82%; left: -2%; width: 5px; height: 5px; animation: mote-drift 34s linear infinite -4s; }
+.mote:nth-child(3)  { top: 75%; left: -5%; width: 3px; height: 3px; animation: mote-drift 22s linear infinite -11s; }
+.mote:nth-child(4)  { top: 68%; left: -1%; width: 4px; height: 4px; animation: mote-drift 30s linear infinite -17s; }
+.mote:nth-child(5)  { top: 60%; left: -4%; width: 5px; height: 5px; animation: mote-drift 38s linear infinite -2s; }
+.mote:nth-child(6)  { top: 55%; left: -3%; width: 3px; height: 3px; animation: mote-drift 24s linear infinite -20s; }
+.mote:nth-child(7)  { top: 48%; left: -6%; width: 4px; height: 4px; animation: mote-drift 32s linear infinite -8s; }
+.mote:nth-child(8)  { top: 42%; left: -2%; width: 3px; height: 3px; animation: mote-drift 28s linear infinite -14s; }
+.mote:nth-child(9)  { top: 36%; left: -4%; width: 4px; height: 4px; animation: mote-drift 36s linear infinite -23s; }
+.mote:nth-child(10) { top: 30%; left: -1%; width: 5px; height: 5px; animation: mote-drift 40s linear infinite -5s; }
+.mote:nth-child(11) { top: 24%; left: -5%; width: 3px; height: 3px; animation: mote-drift 26s linear infinite -13s; }
+.mote:nth-child(12) { top: 18%; left: -3%; width: 4px; height: 4px; animation: mote-drift 34s linear infinite -19s; }
+.mote:nth-child(13) { top: 12%; left: -2%; width: 3px; height: 3px; animation: mote-drift 22s linear infinite -25s; }
+.mote:nth-child(14) { top: 6%;  left: -4%; width: 4px; height: 4px; animation: mote-drift 30s linear infinite -7s; }
+.mote:nth-child(15) { top: 95%; left: -1%; width: 3px; height: 3px; animation: mote-drift 28s linear infinite -16s; }
+.mote:nth-child(16) { top: 85%; left: -6%; width: 5px; height: 5px; animation: mote-drift 42s linear infinite -10s; }
+.mote:nth-child(17) { top: 78%; left: -2%; width: 4px; height: 4px; animation: mote-drift 32s linear infinite -27s; }
+.mote:nth-child(18) { top: 62%; left: -5%; width: 3px; height: 3px; animation: mote-drift 24s linear infinite -1s; }
+.mote:nth-child(19) { top: 52%; left: -1%; width: 4px; height: 4px; animation: mote-drift 38s linear infinite -21s; }
+.mote:nth-child(20) { top: 44%; left: -3%; width: 5px; height: 5px; animation: mote-drift 30s linear infinite -15s; }
+.mote:nth-child(21) { top: 28%; left: -4%; width: 3px; height: 3px; animation: mote-drift 26s linear infinite -6s; }
+.mote:nth-child(22) { top: 16%; left: -6%; width: 4px; height: 4px; animation: mote-drift 36s linear infinite -24s; }
+.mote:nth-child(23) { top: 8%;  left: -3%; width: 5px; height: 5px; animation: mote-drift 40s linear infinite -18s; }
+.mote:nth-child(24) { top: 70%; left: -2%; width: 3px; height: 3px; animation: mote-drift 28s linear infinite -3s; }
+
+/* ===========================================
+   Reveal.js chrome
+   =========================================== */
+
+.reveal .progress { color: var(--accent-color); }
+.reveal .controls { color: var(--primary-color); }
+.reveal a         { color: var(--accent-color); }

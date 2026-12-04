@@ -1,0 +1,265 @@
+<!doctype html>
+<!--
+  The disputation — a painted still with a camera move and weather.
+
+  Standalone: this file touches nothing in the deck. Open it directly
+  (file:// works) and click anywhere for fullscreen.
+
+  Three things are moving, on deliberately unrelated clocks:
+
+    1. A slow zoomed pan, right to left — from the scholars at the candlelit
+       tables, across the master arguing on his feet, to the presiding master
+       in his cathedra. Audience, then speaker, then authority.
+    2. Candle flicker, applied only where there are candles. The glow layers
+       come from tools/make-light-masks.py, which finds the flames in the art
+       itself; they are screened on, so light is only ever added.
+    3. Dust and smoke in the air.
+
+  Regenerate the glow layers if the art changes:
+    python3 tools/make-light-masks.py assets/disputation.jpg --exclude 0.61,0.13,0.74,0.42
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disputatio — atmosphere plate</title>
+<style>
+  :root {
+    /* One traverse of the room. Long enough that you never catch it
+       moving, only notice afterwards that it has. */
+    --pan: 62s;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* 16:9, as large as fits, letterboxed. */
+  .stage {
+    position: relative;
+    width: min(100vw, 177.78vh);
+    height: min(56.25vw, 100vh);
+    overflow: hidden;
+    animation: rise-from-black 4.5s ease-out both;
+  }
+
+  @keyframes rise-from-black { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---- the camera --------------------------------------------------
+     Everything that should move with the shot lives in .plate: the art
+     and the glow layers alike, so the light stays welded to the candles
+     that cast it.
+
+     `scale(s) translate(tx,ty)` applies the translate first and scales it,
+     so centring image fraction p means tx = 0.5 - p. Both endpoints are
+     kept inside 0.5/s of the edges — pan any further and you would swing
+     the frame off the canvas.
+
+     `alternate` matters: a one-way pan visibly snaps when it loops, this
+     one drifts back and never cuts.
+     ------------------------------------------------------------------ */
+  .plate {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    animation: pan var(--pan) ease-in-out infinite alternate;
+  }
+
+  @keyframes pan {
+    from { transform: scale(1.52) translate(-16%, 6%); }  /* right: the tables */
+    to   { transform: scale(1.44) translate(14%, 10%); }  /* left: the cathedra */
+  }
+
+  .plate img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- light -------------------------------------------------------
+     Three bands of the room on mutually prime periods, so the candles
+     never pulse in unison — that reads as a dimmer switch, not as fire.
+     ------------------------------------------------------------------ */
+  /* Two rates, multiplied. A flame does a slow brightness wander over
+     seconds AND a fast gutter several times a second; only the fast part
+     is actually visible as flicker, because the eye responds to rate of
+     change, not amplitude. An earlier pass had only the slow component and
+     measured 0.09/255 mean change — real, and completely invisible.
+
+     The wrapper carries `screen` and the slow drift; the img inside carries
+     the fast gutter as plain opacity. Group opacity is applied and THEN the
+     group is screened onto the art, so the two multiply and the blend still
+     reaches the painting. (Putting `screen` on the inner img instead would
+     blend it against the wrapper's empty backdrop and do nothing.) */
+  .glow-wrap {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .glow-wrap--0 { animation: drift-a 6.1s ease-in-out infinite; }
+  .glow-wrap--1 { animation: drift-b 7.9s ease-in-out infinite; }
+  .glow-wrap--2 { animation: drift-c 5.3s ease-in-out infinite; }
+
+  /* `linear`, not `ease-in-out` — easing every step smooths the gutter back
+     into the sine wave we are trying to get away from. */
+  .glow--0 { animation: gutter-a 1.10s linear infinite; }
+  .glow--1 { animation: gutter-b 0.83s linear infinite; }
+  .glow--2 { animation: gutter-c 1.29s linear infinite; }
+
+  @keyframes gutter-a {
+    0%, 100% { opacity: 1.00; }
+    14% { opacity: 0.84; }  31% { opacity: 0.96; }
+    46% { opacity: 0.68; }  63% { opacity: 0.91; }  81% { opacity: 0.79; }
+  }
+  @keyframes gutter-b {
+    0%, 100% { opacity: 0.93; }
+    19% { opacity: 0.72; }  35% { opacity: 1.00; }
+    58% { opacity: 0.81; }  74% { opacity: 0.95; }  88% { opacity: 0.70; }
+  }
+  @keyframes gutter-c {
+    0%, 100% { opacity: 0.88; }
+    11% { opacity: 1.00; }  29% { opacity: 0.75; }
+    52% { opacity: 0.94; }  67% { opacity: 0.71; }  85% { opacity: 0.90; }
+  }
+
+  /* Three different shapes, not three phases of one. A candle's brightness
+     is not a sine wave — it holds, dips sharply, recovers. */
+  @keyframes drift-a {
+    0%, 100% { opacity: 0.74; }
+    23%      { opacity: 1.00; }
+    41%      { opacity: 0.48; }
+    68%      { opacity: 0.90; }
+  }
+  @keyframes drift-b {
+    0%, 100% { opacity: 0.92; }
+    31%      { opacity: 0.45; }
+    52%      { opacity: 0.80; }
+    79%      { opacity: 1.00; }
+  }
+  @keyframes drift-c {
+    0%, 100% { opacity: 0.62; }
+    17%      { opacity: 0.95; }
+    44%      { opacity: 0.71; }
+    71%      { opacity: 1.00; }
+  }
+
+  /* ---- smoke -------------------------------------------------------
+     Inside .plate, so it travels with the candles it rises from.
+     Heavily blurred and barely there — visible smoke is too much smoke.
+     ------------------------------------------------------------------ */
+  .smoke {
+    position: absolute;
+    width: 30px;
+    height: 100px;
+    margin-left: -15px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(228, 209, 180, 0.26);
+    filter: blur(13px);
+    animation: smoke-rise 11s ease-out infinite;
+  }
+
+  /* Over the bottom-right table cluster and the shelf candles. */
+  .smoke--a { left: 84%; top: 64%; }
+  .smoke--b { left: 55%; top: 30%; animation-duration: 14s; animation-delay: -6s; }
+
+  @keyframes smoke-rise {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.45); }
+    20%  { opacity: 0.65; }
+    100% { opacity: 0; transform: translate(26px, -210px) scale(2.0); }
+  }
+
+  /* ---- air ---------------------------------------------------------
+     Motes and vignette sit OUTSIDE .plate, in screen space. Dust hangs in
+     front of the camera, it does not ride along with the set.
+     ------------------------------------------------------------------ */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 74% 76% at 50% 46%,
+        rgba(12, 7, 3, 0) 40%, rgba(12, 7, 3, 0.62) 100%);
+  }
+
+  .motes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+  .mote {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 249, 231, 0.8);
+    /* Dust catches the light, it does not emit. An earlier pass gave these
+       a real glow and the room filled with fireflies. */
+    box-shadow: 0 0 5px 1px rgba(255, 214, 132, 0.42);
+    animation: drift linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(112vw, -16vh); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage, .plate, .glow, .glow-wrap, .smoke, .mote { animation: none; }
+    .plate { transform: scale(1.16); }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="plate">
+      <img class="art" src="assets/disputation.jpg"
+           alt="A disputation among medieval scholars in a candlelit room, straw on the floor.">
+      <div class="glow-wrap glow-wrap--0"><img class="glow glow--0" src="assets/disputation-glow0.png" alt="" aria-hidden="true"></div>
+      <div class="glow-wrap glow-wrap--1"><img class="glow glow--1" src="assets/disputation-glow1.png" alt="" aria-hidden="true"></div>
+      <div class="glow-wrap glow-wrap--2"><img class="glow glow--2" src="assets/disputation-glow2.png" alt="" aria-hidden="true"></div>
+      <div class="smoke smoke--a"></div>
+      <div class="smoke smoke--b"></div>
+    </div>
+    <div class="vignette"></div>
+    <div class="motes" id="motes"></div>
+  </div>
+
+<script>
+  // Generated rather than written out — 22 hand-tuned nth-child rules is how
+  // the deck's title slide does it, and it is not worth reading.
+  const motes = document.getElementById('motes');
+  for (let i = 0; i < 22; i++) {
+    const m = document.createElement('span');
+    const size = 2.0 + Math.random() * 2.2;
+    m.className = 'mote';
+    m.style.width = m.style.height = size.toFixed(1) + 'px';
+    m.style.top = (Math.random() * 106 - 3).toFixed(1) + '%';
+    m.style.left = (-6 + Math.random() * 4).toFixed(1) + '%';
+    m.style.animationDuration = (26 + Math.random() * 26).toFixed(1) + 's';
+    // Negative delay starts each mote mid-flight, so the air is already full
+    // on load instead of sweeping in from the left edge.
+    m.style.animationDelay = '-' + (Math.random() * 46).toFixed(1) + 's';
+    m.style.opacity = (0.18 + Math.random() * 0.40).toFixed(2);
+    motes.appendChild(m);
+  }
+
+  document.body.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
+</script>
+</body>
+</html>

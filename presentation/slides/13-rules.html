@@ -1,0 +1,22 @@
+<section id="rules">
+  <p class="kicker"><b>Part 2</b> How the presentations are made</p>
+  <h2>The rules live in <code>CLAUDE.md</code></h2>
+  <p class="folder-line">One deck is one folder: <code>slides/</code> <code>css/</code> <code>assets/</code> <code>vendor/</code> <code>tools/</code> <code>CLAUDE.md</code></p>
+  <ol class="rules">
+    <li><strong>One slide per file.</strong> <span class="dim">Filename order is slide order. To reorder, rename.</span></li>
+    <li><strong>Never edit the generated file.</strong> <span class="dim">Edit <code>slides/</code> or the template, then build.</span></li>
+    <li><strong>No inline <code>style=</code>.</strong> <span class="dim">Need a new look? Add a class to <code>components.css</code>.</span></li>
+    <li><strong>Everything vendored.</strong> <span class="dim">No CDN, no Google Fonts. Conference wifi can't break it.</span></li>
+    <li class="rules__key"><strong>After any layout change, screenshot and look.</strong> <span class="dim">Overflow is silent: text past the slide edge just disappears. A script screenshots every slide and flags it.</span></li>
+    <li><strong>Write down every gotcha, once.</strong> <span class="dim">“Grid children need <code>min-width: 0</code>.” Paid for once, never again.</span></li>
+    <li><strong>Facts to keep straight.</strong> <span class="dim">Names, numbers and sources the deck must get right.</span></li>
+  </ol>
+  <aside class="notes">
+    TODO. Claude Code reads CLAUDE.md at the start of every session, so the rules hold
+    without repeating them in every prompt. Rules 1-4 keep the deck consistent; 5-7 keep it correct.
+    Rule 5 is the one that matters most: a slide is a fixed 1280x720 frame and anything past
+    the edge is clipped with no error, so neither I nor Claude can catch it by reading HTML.
+    tools/shots.mjs opens the deck in headless Chrome, reveals every fragment, measures every
+    slide and writes one PNG per slide; Claude looks at the PNGs. That is the loop on the next slide.
+  </aside>
+</section>

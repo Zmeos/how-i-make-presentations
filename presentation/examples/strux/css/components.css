@@ -1,0 +1,1012 @@
+/* ===========================================
+   ILLUMINATED PARCHMENT — component layer
+
+   Every repeating layout in the deck has a class here. Slide files
+   should contain content and class names, not inline `style=` rules.
+
+   If you find yourself reaching for an inline style, add a component
+   or a modifier instead — that is what keeps the deck consistent.
+   =========================================== */
+
+/* Reserve space without showing content */
+.vis-hidden { visibility: hidden; }
+
+/* -------------------------------------------
+   Slide body — fills the space under the <h2>
+   ------------------------------------------- */
+.reveal .content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-start;
+  gap: var(--stack);
+}
+
+.reveal .content > * { margin-top: 0; margin-bottom: 0; }
+
+/* Pushes a block to the bottom of the slide */
+.reveal .to-bottom { margin-top: auto; }
+
+/* -------------------------------------------
+   Columns
+   `.split` is the workhorse two-column grid.
+   Ratio modifiers are named after the left column's share.
+   ------------------------------------------- */
+.reveal .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.reveal .split--l55 { grid-template-columns: 1.2fr 1fr; }
+.reveal .split--l60 { grid-template-columns: 1.5fr 1fr; }
+.reveal .split--l67 { grid-template-columns: 2fr 1fr; }
+.reveal .split--r55 { grid-template-columns: 1fr 1.2fr; }
+
+.reveal .split--middle { align-items: center; }
+.reveal .split--tight  { gap: var(--gap-tight); }
+.reveal .split--loose  { gap: var(--gap-loose); }
+
+/* Even four-across row of cards (the pipeline diagram) */
+.reveal .pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-tight);
+}
+
+/* -------------------------------------------
+   Illuminated box — the house card
+   ------------------------------------------- */
+.reveal .illuminated-box {
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  padding: 14px 20px;
+  overflow: hidden;
+}
+
+.reveal .illuminated-box p { margin: 0; color: var(--text-color); }
+.reveal .illuminated-box p + p { margin-top: 6px; }
+
+.reveal .illuminated-box--center { text-align: center; }
+.reveal .illuminated-box--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Callout — tinted panel with a primary-coloured spine, no full border.
+   Used for verdicts and asides inside a column. */
+.reveal .callout {
+  padding: 12px 16px;
+  border-left: 4px solid var(--primary-color);
+  background: var(--container-bg);
+}
+.reveal .callout p { margin: 0; }
+
+/* -------------------------------------------
+   Person card — portrait beside a short bio
+   ------------------------------------------- */
+.reveal .person {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.reveal .person__photo {
+  width: 100px;
+  height: auto;
+  object-fit: cover;
+  border: 2px solid rgba(139, 94, 26, 0.5);
+  box-shadow: var(--shadow-photo);
+  align-self: stretch;
+}
+
+/* Stand-in when there is no portrait */
+.reveal .person__glyph {
+  font-size: 34pt;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+.reveal .person__name { margin: 0; }
+.reveal .person__role { margin: 6px 0 0; font-size: 15pt; }
+
+/* -------------------------------------------
+   Figures — framed images and cropped details
+   ------------------------------------------- */
+.reveal .figure { text-align: center; }
+
+.reveal .figure__img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--frame-color);
+  box-shadow: var(--shadow-frame);
+  box-sizing: border-box; /* the 2px frame must sit inside the 100% width */
+}
+
+.reveal .caption {
+  font-size: 11pt;
+  color: var(--muted-color);
+  margin: 6px 0 0;
+}
+
+.reveal .benchmark-label {
+  font-family: var(--heading-font);
+  font-size: 16pt;
+  color: var(--primary-color);
+  margin: 0;
+  text-align: center;
+}
+
+/* A crop shows part of a much larger image through a fixed-height
+   window. `--crop-h` is the window, `--crop-zoom` the rendered image
+   height; the ratio between them is the magnification. */
+.reveal .crop {
+  overflow: hidden;
+  height: var(--crop-h, 440px);
+  display: inline-block;
+  border: 2px solid var(--frame-color);
+  box-shadow: var(--shadow-frame);
+  /* The zoomed image is far wider than the column; without this cap the
+     crop's own inline-block box inherits that width and blows out the grid. */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.reveal .crop img {
+  height: var(--crop-zoom, 880px);
+  width: auto;
+  display: block;
+}
+
+/* Named crops, so slide markup never carries pixel values */
+.reveal .crop--page { --crop-h: 440px; --crop-zoom: 880px; }   /* whole folio, 2x   */
+.reveal .crop--hand { --crop-h: 520px; --crop-zoom: 2800px; }  /* detail of the hand */
+
+/* -------------------------------------------
+   Transcription samples
+   ------------------------------------------- */
+.reveal .sample__label {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted-color);
+  margin: 0 0 10px;
+}
+
+.reveal .sample__text {
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.reveal .sample__text--lg { font-size: 16pt; line-height: 1.8; }
+
+/* Highlighted token inside a sample */
+.reveal .mark { background: rgba(178, 34, 34, 0.15); padding: 0 4px; }
+
+/* The LLM's reading of a sample */
+.reveal .gloss {
+  font-size: 16pt;
+  margin: 0;
+  font-style: italic;
+  color: var(--primary-color);
+}
+
+/* -------------------------------------------
+   HTR comparison rows (approach | its output)
+   ------------------------------------------- */
+.reveal .htr-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-tight);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.reveal .approach-name {
+  font-weight: 600;
+  color: var(--primary-color);
+  display: block;
+}
+
+.reveal .htr-row__desc {
+  font-size: 12pt;
+  margin: 4px 0 0;
+  color: var(--text-color);
+}
+
+.reveal .htr-out {
+  font-family: var(--mono-font);
+  font-size: 11pt;
+  margin: 0;
+  color: var(--muted-color);
+  line-height: 1.35;
+}
+
+.reveal .htr-out--wave {
+  font-size: 18pt;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reveal .htr-out--latin { font-style: italic; }
+
+.reveal .htr-out__note {
+  font-size: 8pt;
+  margin: 3px 0 0;
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+.reveal .htr-aside {
+  font-size: 12pt;
+  margin: 0;
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+/* The "Can we do better?" / "No." pairing */
+.reveal .verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  margin-top: 24px;
+}
+
+.reveal .verdict__no {
+  margin: 0;
+  font-size: 44pt;
+  color: #B22222;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* -------------------------------------------
+   Metrics and the precision/recall pair
+   ------------------------------------------- */
+.reveal .metric-card {
+  background: rgba(139, 94, 26, 0.10);
+  border: 1px solid var(--border-color);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.reveal .metric-card .metric-value {
+  font-family: var(--heading-font);
+  font-size: 36pt;
+  color: var(--accent-color);
+  display: block;
+}
+
+.reveal .metric-card .metric-label {
+  font-size: 13pt;
+  color: var(--muted-color);
+  display: block;
+  margin-top: 4px;
+}
+
+.reveal .pr-box {
+  border: 2px solid var(--border-color);
+  padding: 14px;
+  text-align: center;
+}
+
+.reveal .pr-box.precision { border-color: var(--red);   background: rgba(139, 26, 26, 0.07); }
+.reveal .pr-box.recall    { border-color: var(--green); background: rgba(26, 92, 42, 0.07); }
+
+.reveal .pr-box p      { margin: 0 0 4px; font-size: 15pt; }
+.reveal .pr-box strong { font-size: 13pt; }
+
+.reveal .pr-box__icon { font-size: 20pt; display: block; margin-bottom: 8px; }
+.reveal .pr-box.precision .pr-box__icon { color: var(--red); }
+.reveal .pr-box.recall    .pr-box__icon { color: var(--green); }
+
+/* -------------------------------------------
+   Icons and badges
+   ------------------------------------------- */
+.reveal .icon       { color: var(--accent-color); }
+.reveal .icon--lg   { font-size: 18pt; }
+
+.reveal .fail-badge,
+.reveal .success-badge {
+  display: inline-block;
+  color: var(--background-color);
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 12pt;
+  font-family: var(--body-font);
+}
+.reveal .fail-badge    { background: var(--red); }
+.reveal .success-badge { background: #2A5C2A; }
+
+/* -------------------------------------------
+   Title / closing furniture
+   ------------------------------------------- */
+.reveal .byline {
+  margin-top: 36px;
+  font-size: 18pt;
+  text-align: center;
+}
+
+.reveal .affiliation {
+  margin-top: 4px;
+  font-size: 14pt;
+  text-align: center;
+  color: var(--muted-color);
+}
+
+.reveal .funding-banner {
+  margin-top: 40px;
+  max-width: 520px;
+  width: 55%;
+  height: auto;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+.reveal .funding-banner--sm {
+  margin-top: 0;
+  max-width: 420px;
+  width: 45%;
+  padding: 6px 12px;
+}
+
+/* Oversized single word (the DEMO cue) */
+.reveal .cue-word {
+  text-align: center;
+  font-size: 48pt;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: var(--primary-color);
+  margin: 12px 0 0;
+}
+
+/* The question a slide leaves hanging */
+.reveal .big-question {
+  font-size: 22pt;
+  font-style: italic;
+  color: var(--primary-color);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* -------------------------------------------
+   Odds and ends
+   ------------------------------------------- */
+.reveal .latin {
+  font-style: italic;
+  color: var(--primary-color);
+  font-family: var(--heading-font);
+  font-size: 15pt;
+}
+
+.reveal .ornament {
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 18pt;
+  margin: 8px 0 16px;
+  letter-spacing: 6px;
+}
+
+.reveal .footnote {
+  position: absolute;
+  bottom: 18px;
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  font-size: 11pt;
+  color: var(--muted-color);
+  border-top: 1px solid var(--border-color);
+  padding-top: 6px;
+  font-style: italic;
+}
+
+/* -------------------------------------------
+   Utilities — last resort, keep the list short
+   ------------------------------------------- */
+.text-xs    { font-size: 12pt !important; }
+.text-sm    { font-size: 15pt !important; }
+.text-lg    { font-size: 19pt !important; }
+.text-xl    { font-size: 22pt !important; }
+.text-2xl   { font-size: 26pt !important; }
+.text-3xl   { font-size: 30pt !important; }
+.text-4xl   { font-size: 34pt !important; }
+.text-muted { color: var(--muted-color) !important; }
+.text-center { text-align: center !important; }
+.flush      { margin: 0 !important; }
+
+/* Vertical rhythm inside a column (mirrors what .content does for slides) */
+.reveal .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack);
+}
+.reveal .stack--tight { gap: 8px; }
+.reveal .stack > * { margin-top: 0; margin-bottom: 0; }
+
+/* Tighter bullet rhythm, for columns that sit close to the fold */
+.reveal .list--tight li { margin-bottom: 4px; }
+
+/* -------------------------------------------
+   Transcription comparison — the same passage
+   as read by ground truth, an HTR engine and
+   an LLM, with that page's scores
+   ------------------------------------------- */
+.reveal .xscript {
+  background: var(--container-bg);
+  border-left: 4px solid var(--accent-color);
+  padding: 9px 16px;
+}
+
+.reveal .xscript--truth { border-left-color: var(--green); }
+.reveal .xscript--htr   { border-left-color: var(--primary-color); }
+.reveal .xscript--llm   { border-left-color: var(--red); }
+
+.reveal .xscript__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 4px;
+}
+
+.reveal .xscript__label {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted-color);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.reveal .xscript__scores {
+  font-family: var(--mono-font);
+  font-size: 11pt;
+  color: var(--muted-color);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.reveal .xscript__text {
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  line-height: 1.45;
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* Word-level verdicts inside a transcription */
+.reveal .hit  { background: rgba(26, 92, 42, 0.20); padding: 0 3px; }
+.reveal .miss { background: rgba(178, 34, 34, 0.20); padding: 0 3px; }
+
+/* Compact results table */
+.reveal table.bench {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--body-font);
+  font-size: 14pt;
+}
+
+.reveal table.bench th {
+  background: rgba(139, 94, 26, 0.15);
+  color: var(--primary-color);
+  font-family: var(--heading-font);
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: normal;
+  text-align: right;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.reveal table.bench th.l,
+.reveal table.bench td.l { text-align: left; }
+
+.reveal table.bench td {
+  padding: 7px 12px;
+  border: 1px solid var(--rule-color);
+  color: var(--text-color);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reveal table.bench tr.win td { background: rgba(200, 148, 26, 0.16); }
+.reveal table.bench td.best { font-weight: 600; color: var(--primary-color); }
+
+/* Stack two blocks in the same space so one can fade-out while the other fades-in */
+.reveal .bench-swap {
+  display: grid;
+}
+.reveal .bench-swap > * {
+  grid-area: 1 / 1;
+}
+
+/* A pipeline step that no longer applies — struck through in place */
+.reveal .struck {
+  position: relative;
+  opacity: 0.45;
+}
+
+.reveal .struck::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 50%;
+  height: 3px;
+  background: var(--red);
+  transform: rotate(-8deg);
+  transform-origin: center;
+}
+
+/* Three across, for comparisons with a reference plus two candidates */
+.reveal .split--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Five-step pipeline */
+.reveal .pipeline--5 { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.reveal .pipeline--5 .illuminated-box { padding: 12px 10px; }
+
+/* The tool that fills a pipeline step, on the execution diagram */
+.reveal .pipeline__tool {
+  color: var(--primary-color);
+  font-size: 13pt;
+  font-weight: 600;
+}
+
+/* Team grouping on the collaborators slide */
+.reveal .team__label {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted-color);
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--rule-color);
+  padding-bottom: 4px;
+}
+
+/* -------------------------------------------
+   Formulas — typeset without a maths library
+   ------------------------------------------- */
+.reveal .frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 4px;
+}
+
+.reveal .frac__num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 8px 2px;
+}
+
+.reveal .frac__den { padding: 2px 8px 0; }
+
+.reveal .formula {
+  font-family: var(--body-font);
+  font-size: 17pt;
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.reveal .formula var,
+.reveal .formula em { font-style: italic; }
+
+/* One metric: name on the left, formula and gloss on the right */
+.reveal .formula-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.reveal .formula-row__name {
+  font-family: var(--heading-font);
+  font-size: 21pt;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.reveal .formula-row__note {
+  font-size: 13pt;
+  color: var(--muted-color);
+  margin: 5px 0 0;
+}
+
+/* Compact n-gram example panel beside a formula */
+.reveal .formula-example {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.reveal .ngram-box {
+  font-size: 10pt;
+  line-height: 1.4;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 10px;
+  min-width: 0;
+}
+
+.reveal .ngram-box__head {
+  font-family: var(--heading-font);
+  font-size: 14pt;
+  color: var(--primary-color);
+  margin: 0 0 4px;
+}
+
+.reveal .ngram-box p {
+  margin: 1px 0;
+}
+
+.reveal .ngram-box__line {
+  font-size: 14pt;
+  margin: 2px 0;
+}
+
+.reveal .ngram-box .ngram-hit  { color: var(--secondary-color); font-weight: 600; }
+.reveal .ngram-box .ngram-miss { color: var(--muted-color); text-decoration: line-through; }
+
+/* reveal's reset flattens sup/sub — restore them inside formulas */
+.reveal .formula sup,
+.reveal .formula sub {
+  font-size: 0.65em;
+  line-height: 0;
+  position: relative;
+}
+.reveal .formula sup { top: -0.5em; }
+.reveal .formula sub { bottom: -0.25em; }
+
+/* -------------------------------------------
+   Vertical flow — one stage feeding the next
+   ------------------------------------------- */
+.reveal .flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13pt;
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+.reveal .flow-arrow__glyph {
+  font-size: 19pt;
+  color: var(--accent-color);
+  line-height: 1;
+  font-style: normal;
+}
+
+/* A structural label the pipeline emits */
+.reveal .tag-chip {
+  display: inline-block;
+  background: rgba(200, 148, 26, 0.28);
+  border: 1px solid var(--accent-color);
+  padding: 2px 16px;
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 17pt;
+  color: var(--primary-color);
+}
+
+/* Second line of a person card — background beyond the project role */
+.reveal .person__bio {
+  margin: 5px 0 0;
+  font-size: 15pt;
+  color: var(--muted-color);
+  line-height: 1.4;
+}
+
+/* -------------------------------------------
+   Pivot slide — the turn in the argument
+   ------------------------------------------- */
+.reveal .divider-headline {
+  font-size: 52pt;
+  line-height: 1.1;
+  margin-bottom: 26px;
+}
+
+.reveal .divider-sub {
+  font-size: 19pt;
+  color: var(--muted-color);
+  font-style: italic;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Small source images that would blur if stretched to the column width */
+.reveal .figure__img--natural { width: auto; max-width: 100%; }
+
+/* Reported claim on a pivot slide — the line the next slides go on to test */
+.reveal .divider-quote {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 26pt;
+  color: var(--primary-color);
+  text-align: center;
+  margin: 18px auto 0;
+}
+
+/* -------------------------------------------
+   Abbreviation strip — one keyword, the many
+   forms it is actually written in
+   ------------------------------------------- */
+.reveal .guises {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.reveal .guise {
+  font-family: var(--mono-font);
+  font-size: 15pt;
+  color: var(--text-color);
+  background: rgba(200, 148, 26, 0.20);
+  border: 1px solid rgba(139, 94, 26, 0.45);
+  padding: 1px 9px;
+}
+
+.reveal .guise--full {
+  background: rgba(26, 92, 42, 0.14);
+  border-color: rgba(26, 92, 42, 0.45);
+}
+
+.reveal .guises__arrow { color: var(--muted-color); font-size: 15pt; }
+
+/* -------------------------------------------
+   Team grid — labels on row 1, people below.
+   One grid (not two stacked columns) so the
+   rows line up even when the cards differ in
+   height.
+   ------------------------------------------- */
+.reveal .team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gap-tight);
+  row-gap: 8px;
+  align-items: stretch;
+}
+
+.reveal .team-grid > * { min-width: 0; }
+.reveal .team-grid .team__label { align-self: end; }
+
+/* -------------------------------------------
+   Flow diagrams — inline SVG, styled from the
+   same tokens as everything else
+   ------------------------------------------- */
+.reveal .flow {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 4px 0 2px;
+}
+
+.reveal .flow .node {
+  fill: rgba(139, 94, 26, 0.10);
+  stroke: var(--border-color);
+  stroke-width: 1.5;
+}
+
+.reveal .flow .node--tool { fill: rgba(200, 148, 26, 0.22); }
+.reveal .flow .node--out  { fill: rgba(26, 92, 42, 0.14); stroke: rgba(26, 92, 42, 0.55); }
+
+.reveal .flow text { font-family: var(--body-font); fill: var(--text-color); }
+.reveal .flow .t { font-size: 16px; font-weight: 600; }
+.reveal .flow .s { font-size: 13px; fill: var(--muted-color); }
+
+.reveal .flow .edge {
+  stroke: var(--accent-color);
+  stroke-width: 2;
+  fill: none;
+}
+
+.reveal .flow .head { fill: var(--accent-color); }
+
+/* -------------------------------------------
+   Slide over the atmosphere plate
+
+   The scene itself is reveal's own background iframe pointing at
+   animation.html, so there is exactly one copy of that animation and this
+   deck is not a second place to maintain it.
+
+   What lives here is only what has to sit BETWEEN the moving painting and
+   the slide's own text: a parchment scrim. The deck's type is dark sepia on
+   a light ground and stays that way -- rather than restyling every element
+   for a dark backdrop, the backdrop is knocked back until the house
+   typography reads over it unchanged.
+   ------------------------------------------- */
+.reveal .slides section.on-scene {
+  /* Sections are content-height, so without this the scrim (and the frame
+     the painting is composed for) would stop partway down the screen.
+     Same reasoning as .section-divider above. */
+  min-height: 100%;
+  /* The section's own gradient would sit on top of the iframe. */
+  background: none;
+}
+
+.reveal .slides section.on-scene::before {
+  content: "";
+  position: absolute; /* reveal already makes the section a containing block */
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(242, 224, 182, var(--scene-scrim, 0.78));
+}
+
+/* Everything the audience reads goes above the scrim. */
+.reveal .slides section.on-scene > * { position: relative; z-index: 1; }
+
+/* -------------------------------------------
+   A slide that is nothing but the scene — no
+   scrim, no frame, no type over it.
+   ------------------------------------------- */
+.reveal .slides section.scene-full {
+  min-height: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Verdict under a pipeline step on the summary slide */
+.reveal .pipeline__status {
+  font-size: 12pt;
+  margin-top: 6px;
+}
+
+.reveal .pipeline__status--ok   { color: var(--green); }
+.reveal .pipeline__status--warn { color: #B22222; }
+.reveal .pipeline__status--open { color: var(--red); }
+
+/* -------------------------------------------
+   Rubber stamp — a caveat struck across the
+   slide rather than set into the text
+   ------------------------------------------- */
+.reveal .stamp {
+  display: inline-block;
+  transform: rotate(11deg);
+  border: 3px solid var(--red);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px rgba(139, 26, 26, 0.30);
+  padding: 6px 20px;
+  color: var(--red);
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 19pt;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* The title slide sets `position: relative` on every direct child to lift it
+   over the candle glow, which would pin the stamp into the flex flow. */
+.reveal section#title > .stamp {
+  position: absolute;
+  top: 64px;
+  right: 84px;
+  z-index: 3;
+  /* Struck 2s after the title appears, then a 15s cycle: half-second slam,
+     2s steady at rest, a long slow fade gone by 13s, 2s blank, restamp.
+     Reveal keeps inactive slides display:none, so the clock starts when
+     the title slide is first shown, not when the file is opened. */
+  animation: stamp-strike 15s 2s infinite both;
+}
+
+/* Percentages are of the 15s cycle: 1% = 0.15s */
+@keyframes stamp-strike {
+  0% {
+    opacity: 0;
+    transform: rotate(19deg) scale(3.4);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); /* accelerate into the page */
+  }
+  2% {
+    opacity: 0.85;
+    transform: rotate(10.5deg) scale(0.9); /* impact — squashed past rest size */
+    animation-timing-function: ease-out;
+  }
+  2.7% { transform: rotate(11.4deg) scale(1.04); }
+  3.3% {
+    opacity: 0.7;
+    transform: rotate(11deg) scale(1); /* matches the static .stamp rule */
+    animation-timing-function: linear;
+  }
+  16.7% {
+    opacity: 0.7;
+    transform: rotate(11deg) scale(1); /* steady until 2.5s */
+    animation-timing-function: linear;
+  }
+  86.7% {
+    opacity: 0;
+    transform: rotate(11deg) scale(1); /* faded out by 13s */
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(19deg) scale(3.4); /* invisible reset for the next strike */
+  }
+}
+
+/* -------------------------------------------
+   Terms over the scene
+
+   The painting pans, so the pixels behind these
+   words change while they are on screen. A
+   corner vignette keeps them legible wherever
+   the camera happens to be.
+   ------------------------------------------- */
+.reveal .slides section.scene-full::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 66%;
+  height: 62%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(125% 105% at 0% 100%,
+              rgba(18, 11, 5, 0.80) 0%,
+              rgba(18, 11, 5, 0.55) 42%,
+              rgba(18, 11, 5, 0) 76%);
+}
+
+.reveal .scene-terms {
+  position: absolute;
+  left: 70px;
+  bottom: 62px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 28px;
+  row-gap: 12px;
+  align-items: baseline;
+}
+
+/* Then: candlelit gold, in the display face */
+.reveal .scene-term {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 38pt;
+  line-height: 1.05;
+  color: #F7E9C6;
+  margin: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Now: plain, cooler, deliberately quieter */
+.reveal .scene-term__new {
+  font-family: var(--body-font);
+  font-style: normal;
+  font-size: 28pt;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.reveal .scene-term__era {
+  grid-column: 1 / -1;
+  font-family: var(--heading-font);
+  font-size: 34pt;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: rgba(247, 233, 198, 0.7);
+  margin: 0 0 -4px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.reveal .scene-term__arrow { color: rgba(255, 255, 255, 0.45); margin-right: 10px; }

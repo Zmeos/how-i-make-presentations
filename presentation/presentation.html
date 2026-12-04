@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  GENERATED FILE — do not edit presentation.html directly.
+  Edit template.html or slides/*.html, then run `npm run build`.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I Make Presentations — Joakim Skarding</title>
+
+  <!-- Everything below is vendored under vendor/ — the deck works offline. -->
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 01-title.html -->
+<section id="title" class="title-slide">
+  <div class="center">
+    <h1>How I Make Presentations</h1>
+    <p class="subtitle">And how I made this one, prompt by prompt</p>
+    <p class="byline"><strong>Joakim Skarding</strong></p>
+    <p class="affiliation">Postdoc, ICS CAS</p>
+  </div>
+  <aside class="notes">
+    TODO
+  </aside>
+</section>
+
+      <!-- 02-how-to-speak.html -->
+<section id="how-to-speak">
+  <div class="cols cols--l40">
+    <div class="stack stack--loose">
+      <p class="kicker">Success in life is largely determined by your ability to</p>
+      <ol class="big-list">
+        <li>Speak</li>
+        <li>Write</li>
+        <li>The quality of your ideas</li>
+      </ol>
+      <p class="muted small">…in that order.</p>
+    </div>
+    <figure class="figure">
+      <img class="figure__img" src="assets/img/how-to-speak.jpg" alt="Patrick Winston at a blackboard, thumbnail of the MIT lecture How to Speak">
+      <figcaption class="caption">Patrick Winston, <em>How to Speak</em>, MIT</figcaption>
+    </figure>
+  </div>
+  <p class="footnote">youtube.com/watch?v=Unzc731iCUY</p>
+  <aside class="notes">
+    TODO
+  </aside>
+</section>
+
+      <!-- 03-three-parts.html -->
+<section id="three-parts">
+  <h2>Three parts</h2>
+  <ol class="big-list">
+    <li>Demos</li>
+    <li>How the presentations are made</li>
+    <li>How this one was made, prompt by prompt</li>
+  </ol>
+  <aside class="notes">
+    TODO
+  </aside>
+</section>
+
+      <!-- 04-part1.html -->
+<section id="part1" class="divider">
+  <div class="center">
+    <p class="divider__num">Part 1</p>
+    <h2>Demos</h2>
+    <p class="divider__sub">Slides from earlier talks, shown exactly as they were.</p>
+  </div>
+</section>
+
+      <!-- 05-ex-tmux-title.html -->
+<!-- Example: tmux talk, title slide. Frozen copy in examples/tmux/. -->
+<section id="ex-tmux-title" class="embed"
+         data-background-iframe="examples/tmux/index.html#/0" data-preload>
+  <p class="embed__label">What's better than Claude Code? · Apr 2026</p>
+</section>
+
+      <!-- 06-ex-tmux-slide.html -->
+<!-- Example: tmux talk, "The Claude Code workflow". -->
+<section id="ex-tmux-slide" class="embed"
+         data-background-iframe="examples/tmux/index.html#/7" data-preload>
+  <p class="embed__label">What's better than Claude Code? · Apr 2026</p>
+</section>
+
+      <!-- 07-ex-rtw-stage5.html -->
+<!-- Example: Rule the World, the "Final form / STAGE 05" intro. Frozen copy in examples/rule-the-world/. -->
+<section id="ex-rtw-stage5" class="embed"
+         data-background-iframe="examples/rule-the-world/index.html#/7" data-preload>
+  <p class="embed__label">Rule the World — Step 1 · Apr 2026</p>
+</section>
+
+      <!-- 08-ex-strux-slide.html -->
+<!-- Example: strux, one content slide ("Transcription Quality"). Frozen copy in examples/strux/. -->
+<section id="ex-strux-slide" class="embed"
+         data-background-iframe="examples/strux/presentation.html#/0" data-preload>
+  <p class="embed__label">Scholastic structure (HTR) · Sep 2026</p>
+</section>
+
+      <!-- 09-ex-strux-scene.html -->
+<!-- Example: strux, the animated disputation scene. Arrow keys step through its
+     fragments (14th Century, Master -> Professor, ...) via the template's forwarding. -->
+<section id="ex-strux-scene" class="embed"
+         data-background-iframe="examples/strux/presentation.html#/scene" data-preload>
+  <p class="embed__label">Scholastic structure (HTR) · Sep 2026</p>
+</section>
+
+      <!-- 10-ex-manim-fourier.html -->
+<!-- Demo: manim (3Blue1Brown's animation library). Rendered from animations/fourier_pi.py (npm run anim). -->
+<section id="ex-manim-fourier" class="embed"
+         data-background-video="assets/video/fourier-pi.mp4" data-background-video-muted
+         data-background-color="#0f0f0f" data-background-size="contain"
+         aria-label="Animation: a chain of 100 rotating arrows whose tip draws the symbol pi">
+  <p class="embed__label">manim, 3Blue1Brown's animation library</p>
+  <aside class="notes">
+    TODO. A Fourier series: any closed curve is a sum of rotating arrows, each spinning at a
+    whole-number speed. 100 arrows, tip to tail, trace pi. The idea from 3Blue1Brown's
+    "But what is a Fourier series?". Written as a Python script, rendered to video, dropped in as a slide.
+  </aside>
+</section>
+
+      <!-- 11-part2.html -->
+<section id="part2" class="divider">
+  <div class="center">
+    <p class="divider__num">Part 2</p>
+    <h2>How the presentations are made</h2>
+  </div>
+</section>
+
+      <!-- 12-reveal.html -->
+<section id="reveal">
+  <p class="kicker"><b>Part 2</b> How the presentations are made</p>
+  <h2>reveal.js</h2>
+  <div class="cols">
+    <div class="stack stack--loose">
+      <p class="lede">A presentation is a web page.</p>
+      <p class="lede">A slide is a <code>&lt;section&gt;</code>.</p>
+      <div class="callout">
+        <p><strong>It's all text,</strong> so Claude can write all of it.</p>
+      </div>
+    </div>
+    <pre class="code">&lt;section&gt;
+  &lt;h2&gt;Hello&lt;/h2&gt;
+  &lt;p class="fragment"&gt;appears on click&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section data-background-video="pi.mp4"&gt;
+&lt;/section&gt;</pre>
+  </div>
+  <aside class="notes">
+    TODO. No binary file format, no GUI: content, layout and animation are HTML, CSS and JavaScript.
+  </aside>
+</section>
+
+      <!-- 13-rules.html -->
+<section id="rules">
+  <p class="kicker"><b>Part 2</b> How the presentations are made</p>
+  <h2>The rules live in <code>CLAUDE.md</code></h2>
+  <p class="folder-line">One deck is one folder: <code>slides/</code> <code>css/</code> <code>assets/</code> <code>vendor/</code> <code>tools/</code> <code>CLAUDE.md</code></p>
+  <ol class="rules">
+    <li><strong>One slide per file.</strong> <span class="dim">Filename order is slide order. To reorder, rename.</span></li>
+    <li><strong>Never edit the generated file.</strong> <span class="dim">Edit <code>slides/</code> or the template, then build.</span></li>
+    <li><strong>No inline <code>style=</code>.</strong> <span class="dim">Need a new look? Add a class to <code>components.css</code>.</span></li>
+    <li><strong>Everything vendored.</strong> <span class="dim">No CDN, no Google Fonts. Conference wifi can't break it.</span></li>
+    <li class="rules__key"><strong>After any layout change, screenshot and look.</strong> <span class="dim">Overflow is silent: text past the slide edge just disappears. A script screenshots every slide and flags it.</span></li>
+    <li><strong>Write down every gotcha, once.</strong> <span class="dim">“Grid children need <code>min-width: 0</code>.” Paid for once, never again.</span></li>
+    <li><strong>Facts to keep straight.</strong> <span class="dim">Names, numbers and sources the deck must get right.</span></li>
+  </ol>
+  <aside class="notes">
+    TODO. Claude Code reads CLAUDE.md at the start of every session, so the rules hold
+    without repeating them in every prompt. Rules 1-4 keep the deck consistent; 5-7 keep it correct.
+    Rule 5 is the one that matters most: a slide is a fixed 1280x720 frame and anything past
+    the edge is clipped with no error, so neither I nor Claude can catch it by reading HTML.
+    tools/shots.mjs opens the deck in headless Chrome, reveals every fragment, measures every
+    slide and writes one PNG per slide; Claude looks at the PNGs. That is the loop on the next slide.
+  </aside>
+</section>
+
+      <!-- 14-the-loop.html -->
+<!-- manim animation, rendered from animations/the_loop.py (npm run anim). Full-bleed, plays on entry. -->
+<section id="the-loop" class="embed"
+         data-background-video="assets/video/the-loop.mp4" data-background-video-muted
+         data-background-color="#f6f4ef" data-background-size="contain"
+         aria-label="Animation: prompt, slides, build, screenshots, look, and around again, faster each lap">
+  <p class="embed__label">Made with manim (3Blue1Brown's animation library)</p>
+</section>
+
+      <!-- 15-part3.html -->
+<section id="part3" class="divider">
+  <div class="center">
+    <p class="divider__num">Part 3</p>
+    <h2>How this one was made</h2>
+    <p class="divider__sub">Prompt by prompt.</p>
+  </div>
+</section>
+
+      <!-- 16-prompts.html -->
+<!-- Every prompt that made this deck, verbatim, deliberately too small to read.
+     Generated from making-of/prompts.md by tools/prompts-wall.py (npm run prompts). -->
+<section id="prompts" class="prompts-slide">
+  <p class="kicker"><b>Part 3</b> How this one was made</p>
+  <h2>Every prompt, verbatim</h2>
+<div class="prompt-wall">
+<div class="prompt"><p class="prompt__num">1</p><p>hi, let&#x27;s go grab my presentations github project and put it in ~/presentations then let&#x27;s start a new presentation. I&#x27;ll get you the notes for that one second. We&#x27;ll probably need to install reveal js as well.</p></div>
+<div class="prompt"><p class="prompt__num">2</p><p>Mít video on how to speak. Let&#x27;s just add a thumbnail on the right and bullet points on the left.<br>Success in life<br>1. Speak<br>2. Write<br>3. Quality of your ideas</p><p>Two part presentation.<br>1. How I make presentations<br>2. How I made this specific presentation in detail. Prompt for prompt (?)</p><p>Part 1:<br>Example slides from other presentations:<br>1. Synthwave presentation. Intro then random slide.<br>2. HTR, random slide. Then animation slide.<br>(One full slide for each example. Essentially we just copy those slides so the viewer gets the full experience).</p><p>How do I make this?<br>Reveal js.<br>Modified repo<br>(Let&#x27;s discuss this slide in detail, might be more than a slide.)</p><p>Part 2:</p><p>Other suggestons:<br>Use 3blue1brown&#x27;s repo for animations. (Grab a slide from a colleague&#x27;s deck).</p><p>Please ask questions on what you wonder. Look at how the other presentations are made to inform both the style and the content of this presentaiton.</p></div>
+<div class="prompt"><p class="prompt__num">3</p><p>1. can you show be both plz? 2. not in this repo at all. 3. yes. let&#x27;s keep them verbatim for now. And consider how to present them best later. 4. let&#x27;s make a new theme. quiet indeed. 5. how I make presentations is the right title. Let&#x27;s aim for 15 min, but can be longer if needed. Audience is other techincal people and academics.</p></div>
+<div class="prompt"><p class="prompt__num">4</p><p>they&#x27;re the same let&#x27;s just use rule the world.</p></div>
+<div class="prompt"><p class="prompt__num">5</p><p>let&#x27;s setup manim and make an example animation, probably much easier than getting a colleague&#x27;s presentation. Let&#x27;s discuss 9.</p></div>
+<div class="prompt"><p class="prompt__num">6</p><p>Let&#x27;s ignore the old April setup. Just explain the September setup. We can spend two slides or more on that. Let&#x27;s move manim to the end of part 1. As it&#x27;s more of a demo, similar to the other demo slides. Also for the synthwave demo, let&#x27;s use tmux instead. And a tmux example slide. Let&#x27;s also use the stage 5 intro slide as a demo. The main interesting thing is what this repo does and what rules are used for presentation making.</p></div>
+<div class="prompt"><p class="prompt__num">7</p><p>we need to introduce reveal js, let&#x27;s spend a slide explaning that. Also include that it&#x27;s entirely defined using text, thus well suited to being made by claude.</p></div>
+<div class="prompt"><p class="prompt__num">8</p><p>Let&#x27;s say we have 3 parts. 1. Demos, 2. How the presentation is made, 3. Details on how it was made. Let&#x27;s make the reveal.js slide much simpler, waaay less text. We don&#x27;t need to know who made it. Just what it is, and what it does. We don&#x27;t need the one deck one folder slide. That can just be one line in a slide. The loop slide is good. Also, let&#x27;s make a manim slide demo, ideally something that shows some cool math concept just like 3blue1brown would do. We could just use a demo they already have.</p></div>
+<div class="prompt"><p class="prompt__num">9</p><p>for the claude rules, let&#x27;s highlight rule 5. Then have a look at the loop. Some of those arrows are a bit janky. Let&#x27;s turn slide 14, with the overflow is slient to a line on another slide.</p></div>
+<div class="prompt"><p class="prompt__num">10</p><p>show me the presentation</p></div>
+</div>
+  <aside class="notes">
+    TODO. This is the whole conversation that made this deck, from "clone my repo" to here.
+    The point is how little there is.
+  </aside>
+</section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: 'c/t',
+      hash: true,
+      transition: 'fade',
+      transitionSpeed: 'fast',
+      center: false,
+      plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : []
+    });
+
+    // On embed slides, hide this deck's controls (the embedded deck has its own).
+    function markEmbed(e) {
+      document.documentElement.classList.toggle('on-embed',
+        !!(e.currentSlide && e.currentSlide.classList.contains('embed')));
+    }
+    Reveal.on('ready', markEmbed);
+    Reveal.on('slidechanged', markEmbed);
+
+    /*
+     * Embedded example slides (section.embed) show another deck in an iframe.
+     * Arrow keys normally go to this deck; here they are first offered to the
+     * embedded deck, so its fragments (e.g. the strux scene's term reveal)
+     * play out before we move on. Uses reveal's postMessage API.
+     */
+    (function () {
+      const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n'];
+      const PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'p'];
+      let pending = null;
+
+      function embedFrame() {
+        const slide = Reveal.getCurrentSlide();
+        if (!slide || !slide.classList.contains('embed')) return null;
+        const bg = Reveal.getSlideBackground(slide);
+        const frame = bg && bg.querySelector('iframe');
+        return frame && frame.contentWindow ? frame.contentWindow : null;
+      }
+
+      function send(win, method) {
+        win.postMessage(JSON.stringify({ method: method, args: [] }), '*');
+      }
+
+      window.addEventListener('message', function (e) {
+        if (!pending || typeof e.data !== 'string') return;
+        let msg;
+        try { msg = JSON.parse(e.data); } catch (_) { return; }
+        if (msg.namespace !== 'reveal' || msg.eventName !== 'callback' ||
+            msg.method !== 'availableFragments') return;
+        const { win, dir } = pending;
+        pending = null;
+        if (msg.result && msg.result[dir]) send(win, dir === 'next' ? 'nextFragment' : 'prevFragment');
+        else dir === 'next' ? Reveal.next() : Reveal.prev();
+      });
+
+      window.addEventListener('keydown', function (e) {
+        const dir = NEXT.includes(e.key) ? 'next' : PREV.includes(e.key) ? 'prev' : null;
+        if (!dir || e.altKey || e.ctrlKey || e.metaKey) return;
+        const win = embedFrame();
+        if (!win) return;
+        e.preventDefault();
+        e.stopPropagation();
+        pending = { win: win, dir: dir };
+        send(win, 'availableFragments');
+        // If the embedded deck never answers, just move on.
+        setTimeout(function () {
+          if (pending && pending.win === win) {
+            pending = null;
+            dir === 'next' ? Reveal.next() : Reveal.prev();
+          }
+        }, 400);
+      }, true);
+    })();
+  </script>
+</body>
+</html>
