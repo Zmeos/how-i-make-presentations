@@ -45,5 +45,6 @@ In the slides: arrow keys to move, `S` for speaker view, `Esc` for an overview.
   `presentation/examples/`; the strux one is cut down to the two slides shown.
 - The animations are [manim](https://www.manim.community) scenes in
   `presentation/animations/`; the rendered videos are in `presentation/assets/video/`.
-- Third-party code and fonts in `vendor/` folders keep their own licences
-  (reveal.js: MIT; Source Serif 4, Inter, JetBrains Mono: SIL OFL).
+- Licence: [MIT](LICENSE). Third-party code and fonts in `vendor/` folders
+  keep their own licences (reveal.js: MIT; Source Serif 4, Inter, JetBrains
+  Mono: SIL OFL).
